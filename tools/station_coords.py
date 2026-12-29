@@ -6,6 +6,7 @@
 precision:  station  = bas ta zeleznicka stanica
             place    = mesto (grad/selo) u kom je stanica
             estimate = procena po vremenu voznje izmedju susednih stanica na trasi
+            manual   = rucno nasao vlasnik (Google mape), provereno prema susednim stanicama
 Stanice kojima mesto nije pouzdano nadjeno NISU u fajlu. Podaci: GeoNames, CC BY 4.0.
 """
 import json, math, pathlib, re, sys, unicodedata
@@ -31,6 +32,15 @@ ALIAS = {
 PICK = {12021: 786745, 21101: 784285}      # rucno izabran GeoNames id: Pridvorica kod Socanice, Vojlovica
 # U GeoNames postoji samo istoimeno mesto na drugom kraju zemlje (provereno prema susednim stanicama)
 WRONG = {12019, 12116, 14303, 14405, 15103, 15118, 15201, 15722}
+
+# Uneo vlasnik. Nisu prihvacene, jer su daleko od stanica sa susednim siframa:
+#   12019 Plandiste (nadjeno banatsko, a sifra je kod Zvecana), 15118 Raca (nadjena Kosanicka, a sifra je kod Pozege),
+#   13209 Zavod (treba da je izmedju Jovanovca i Kragujevca, nadjena tacka je 8 km od pruge)
+MANUAL = {
+    12116: (43.50125, 20.63066), 13011: (43.85502, 20.10505), 13602: (44.64522, 20.95266), 14022: (43.89422, 22.29061),
+    14303: (44.03362, 22.21364), 14405: (44.18753, 22.01571), 14412: (44.21542, 22.02061), 14413: (44.10129, 22.07975),
+    15201: (44.65643, 20.47289), 24405: (46.02563, 19.46754),
+}
 
 
 def norm(s):
@@ -126,6 +136,8 @@ def main(folder):
     best = choose(cands, neighbours([i for i in cands if i < 100000], routes))
     coords = {i: {"lat": x["lat"], "lon": x["lon"], "precision": KIND[x["rank"]],
                   "geonames_id": x["id"], "geonames_name": x["name"]} for i, x in best.items()}
+    coords.update({i: {"lat": lat, "lon": lon, "precision": "manual", "geonames_id": None, "geonames_name": None}
+                   for i, (lat, lon) in MANUAL.items()})
     coords.update(estimates(coords, routes))
     lines = [f'  "{i}": {json.dumps(coords[i], ensure_ascii=False)}' for i in sorted(coords)]
     (ROOT / "reference" / "station_coords.json").write_text("{\n" + ",\n".join(lines) + "\n}\n", encoding="utf-8")

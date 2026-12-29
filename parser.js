@@ -2,8 +2,8 @@
 // Isto pravilo kao tools/srbvoz_parser.py + tools/build_dataset.py, da browser moze sam da primi novi nalog ili kartu.
 // tests/test_dataset.py proverava da oba daju isti rezultat. Kad menjas jedno, promeni i drugo.
 //
-//   const r = Parser.parse(tekst);   // { raws, orders, total, errors } - prihvata ceo odgovor, niz karata ili jednu kartu
-//   Parser.merge(D, r);              // ubacuje u podatke aplikacije; karta sa istim brojem se zamenjuje novijom
+//   const r = Parser.parse(tekst);   // { account, raws, orders, total, errors } - samo ceo odgovor = jedan nalog
+//   Parser.merge(D, [r, ...]);       // ubacuje u podatke aplikacije; karta sa istim brojem se zamenjuje novijom
 const Parser = (() => {
   const DOG_DISCOUNT = 54;
   const KNOWN = Object.fromEntries(Object.entries({
@@ -187,14 +187,17 @@ const Parser = (() => {
     catch (ex) { throw new Error("Ovo nije ispravan JSON: " + ex.message); }
     const low = isObject(data) ? lowerKeys({ ...data, orders: undefined }) : {};
     const key = isObject(data) && Object.keys(data).find(k => k.toLowerCase() === "orders");
-    const raws = Array.isArray(data) ? data : key ? data[key] : "order_id" in low ? [data] : null;
-    if (!Array.isArray(raws)) throw new Error('Nije prepoznato: očekuje se { "totalOrders": …, "orders": […] }, niz karata ili jedna karta.');
+    if (Array.isArray(data) || "order_id" in low) throw new Error("Dodaje se samo ceo nalog, a ne pojedinačne karte.");
+    const raws = key ? data[key] : null;
+    if (!Array.isArray(raws) || low.totalorders === undefined) throw new Error('Ovo nije nalog: očekuje se { "totalOrders": …, "orders": […] }.');
     const orders = [], errors = [];
     raws.forEach((raw, i) => {
       try { orders.push(parseOrder(raw)); }
       catch (ex) { errors.push({ index: i, order_id: isObject(raw) ? text(lowerKeys(raw).order_id) : null, error: ex.message }); }
     });
-    return { raws, orders, errors, total: optInt(low.totalorders, "totalOrders") };
+    const ids = [...new Set(orders.map(x => x.account))];
+    if (ids.length > 1) throw new Error(`U jednom odgovoru sme da bude samo jedan nalog, a ovde su: ${ids.join(", ")}.`);
+    return { account: ids[0] ?? null, raws, orders, errors, total: int(low.totalorders, "totalOrders") };
   }
 
   // ---------- ubacivanje u podatke aplikacije (isti oblik kao data/app-data.js)
@@ -228,11 +231,11 @@ const Parser = (() => {
     D.accounts = [...accounts.values()].map(a => ({ ...a, total_orders: Math.max(old.get(a.account_id) ?? 0, a.loaded_orders) }));
   }
 
-  function merge(D, result) {
+  function merge(D, results) {
     const add = (list, item, key = "id") => { if (!list.some(x => x[key] === item[key])) list.push(item); };
     const position = new Map(D.orders.map((o, i) => [o.order_id, i]));
     let added = 0, updated = 0;
-    for (const { order, relation: r, stations, trains, lookups } of result.orders) {
+    for (const { order, relation: r, stations, trains, lookups } of results.flatMap(r => r.orders)) {
       if (!order.passengers.length) continue;
       const seen = [...stations];
       trains.forEach((t, i) => {
@@ -256,13 +259,12 @@ const Parser = (() => {
       else { position.set(order.order_id, D.orders.push(order) - 1); added++; }
     }
     rebuild(D);
-    // totalOrders vazi za ceo odgovor = jedan nalog
-    const ids = [...new Set(result.orders.map(x => x.account))];
-    if (result.total !== null && ids.length === 1) {
-      const a = D.accounts.find(x => x.account_id === ids[0]);
-      if (a) a.total_orders = Math.max(result.total, a.loaded_orders);
+    const accounts = new Map(D.accounts.map(a => [a.account_id, a]));
+    for (const r of results) {
+      const a = accounts.get(r.account);
+      if (a) a.total_orders = Math.max(a.total_orders, r.total);
     }
-    return { added, updated, accounts: ids };
+    return { added, updated };
   }
 
   return { parse, merge };

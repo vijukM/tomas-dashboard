@@ -137,7 +137,7 @@ const COUNT_COLS = [
 ];
 
 function showProfiles(account) {
-  app.innerHTML = `<h1>Putnici</h1>
+  app.innerHTML = `<h1>Putnici</h1><div id="notice" aria-live="polite"></div>
     <form class="filters">
       <label>Ime<input type="search" name="q" autocomplete="off"></label>
       <label>User ID<select name="account">${options(D.accounts.map(a => [a.account_id, `${a.account_id} – ${a.people[0]?.name ?? ""}`]), "Svi")}</select></label>
@@ -145,6 +145,7 @@ function showProfiles(account) {
     </form><p class="muted" id="count" aria-live="polite"></p><div id="list"></div>`;
   const form = app.querySelector("form");
   if (account) form.elements.account.value = account;
+  showNotice(app.querySelector("#notice"), Number(account));
   const show = makeTable(app.querySelector("#list"), [
     { key: "name", label: "Ime", value: r => r.name, html: r => nameLink(r) + (r.kind === "dog" ? " " + badge("warn", "Pas") : "") },
     { key: "account", label: "User ID", value: r => r.account_id, html: r => r.account_id },
@@ -168,7 +169,7 @@ function showProfiles(account) {
 function peopleHtml(a) {
   const rest = a.people.length - TOP_NAMES;
   return a.people.slice(0, TOP_NAMES).map(nameLink).join(", ") +
-    (rest > 0 ? ` … <a href="#/nalog/${a.account_id}">+${rest} putnika</a>` : "");
+    (rest > 0 ? ` … <a href="#/nalog/${a.account_id}">+${rest} ${rest === 1 ? "putnik" : "putnika"}</a>` : "");
 }
 
 function showAccounts() {

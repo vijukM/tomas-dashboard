@@ -10,9 +10,9 @@ CREATE TABLE stations (
     is_international  boolean NOT NULL DEFAULT false,   -- medjunarodna
     sort_order        integer NOT NULL DEFAULT 50,      -- manji broj = vise u listi
     in_catalog        boolean NOT NULL DEFAULT false,   -- false: vidjena samo u porudzbinama
-    latitude          double precision,     -- iz reference/station_coords.json (GeoNames)
+    latitude          double precision,     -- iz reference/station_coords.json
     longitude         double precision,
-    coord_precision   text CHECK (coord_precision IN ('station', 'place', 'estimate')),
+    coord_precision   text CHECK (coord_precision IN ('station', 'place', 'estimate', 'manual')),
     CHECK ((latitude IS NULL) = (longitude IS NULL) AND (latitude IS NULL) = (coord_precision IS NULL))
 );
 CREATE INDEX ON stations (sort_order, name);

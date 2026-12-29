@@ -51,7 +51,7 @@ data/
 
 - `lat`, `lon`: koordinate iz GeoNames baze (CC BY 4.0), `null` ako mesto nije pouzdano nađeno.
 - `coord_precision`: `station` (baš ta stanica), `place` (grad/selo), `estimate` (procena između
-  susednih stanica na trasi).
+  susednih stanica na trasi), `manual` (ručno našao vlasnik).
 - Izvor je `reference/station_coords.json`; pravi ga `tools/station_coords.py`.
 
 ## Vrednosti

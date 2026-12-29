@@ -1,6 +1,9 @@
 "use strict";
-// Stranica "Dodaj karte": odgovor API-ja -> Parser (parser.js) -> pregled -> prikaz u aplikaciji.
-// Aplikacija je staticna, pa dodato vazi do osvezavanja stranice. Trajno: preuzeti fajl ide u samples/, pa build.
+// Stranica "Dodaj nalog": odgovor API-ja (uvek ceo nalog) -> Parser (parser.js) -> pregled -> prikaz u aplikaciji.
+//   nov nalog                 -> pregled, pa dodavanje
+//   nalog postoji, fale karte -> ode na nalog i ponudi da doda samo razliku
+//   nalog postoji, nema novih -> ode na nalog sa greskom "vec postoji"
+// Aplikacija je staticna, pa dodato vazi do osvezavanja stranice. Trajno: fajl ide u samples/, pa build.
 
 // Izmisljen nalog, u istom obliku u kom stize sa API-ja
 const EXAMPLE = {
@@ -31,81 +34,196 @@ const EXAMPLE = {
 const message = (cls, html) => `<div class="message ${cls}">${html}</div>`;
 // "relation_differs" je uobicajeno kod pretplatnih i vec ima svoju oznaku
 const realWarnings = o => o.warnings.filter(w => !w.startsWith("relation_differs"));
+const TEMPORARY = `<p class="muted">Dodato se vidi samo dok ne osvežiš stranicu, jer aplikacija još nema bazu.</p>`;
 
+// Sta bi parsiran fajl promenio. known = brojevi karata koje vec imamo (kod vise fajlova raste iz fajla u fajl)
+function inspect(parsed, known, accounts) {
+  const fresh = [...new Map(parsed.orders.map(x => [x.order.order_id, x])).values()].filter(x => !known.has(x.order.order_id));
+  const a = accounts.get(parsed.account);
+  const have = a?.loaded ?? 0, total = Math.max(a?.total ?? 0, parsed.total, have + fresh.length);
+  return { exists: !!a, fresh, have, total, missing: total - have - fresh.length, change: { ...parsed, orders: fresh } };
+}
+const currentAccounts = () => new Map(D.accounts.map(a => [a.account_id, { loaded: a.loaded_orders, total: a.total_orders }]));
+const currentOrders = () => new Set(D.orders.map(o => o.order_id));
+
+const errorsHtml = list => !list.length ? "" : message("bad", `Karte koje nisu mogle da se pročitaju: ${list.length}<ul>${list.map(e =>
+  `<li>${esc(e.order_id || `karta br. ${e.index + 1}`)}: ${esc(e.error)}</li>`).join("")}</ul>`);
+const missingHtml = r => r.missing > 0 ? ` Nalog ima ukupno ${r.total} karata, pa još fali: ${r.missing}.` : "";
+
+function saveFile(parsed) {
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([JSON.stringify({ totalOrders: parsed.total, orders: parsed.raws })], { type: "application/json" }));
+  link.download = `orders_${parsed.account}_${parsed.orders[0].order.order_id.replace(/[^\w-]/g, "")}.json`;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+}
+
+// ---------- poruka na stranici naloga posle dodavanja
+let notice = null;      // { account, html, pending: { parsed, info } }
+function openAccount(account, html, pending) {
+  notice = { account, html, pending };
+  const hash = "#/nalog/" + account;
+  if (location.hash === hash) route(); else location.hash = hash;
+}
+
+function showNotice(box, account) {
+  const n = notice;
+  notice = null;
+  if (!n || n.account !== account) return;
+  box.innerHTML = n.html + (n.pending ? `<div class="actions"><button type="button" class="btn main" data-do="add">Dodaj razliku (${n.pending.info.fresh.length})</button>
+    <button type="button" class="btn" data-do="save">Preuzmi JSON fajl</button><button type="button" class="btn" data-do="cancel">Odustani</button></div>` : "");
+  box.addEventListener("click", e => {
+    const action = e.target.dataset.do;
+    if (action === "add") addAccount(n.pending.info);
+    else if (action === "save") saveFile(n.pending.parsed);
+    else if (action === "cancel") box.innerHTML = "";
+  });
+}
+
+function addAccount(info) {
+  const { added } = Parser.merge(D, [info.change]);
+  prepare();
+  openAccount(info.change.account, message("ok", `${info.exists ? `Nalog je imao ${info.have} karata, a dodato je još ${added}.` : `Nalog je dodat. Karata: ${added}.`}${missingHtml(info)}`) + TEMPORARY);
+}
+
+// ---------- stranica
 function showImport() {
-  app.innerHTML = `<h1>Dodaj karte</h1>
-    <p>Nalepi odgovor API-ja ili izaberi fajl. Može ceo nalog, više karata ili samo jedna karta.</p>
-    <label class="muted" for="source">JSON</label>
-    <textarea id="source" spellcheck="false" placeholder='{ "totalOrders": 18, "orders": [ … ] }'></textarea>
-    <div class="actions"><button type="button" class="btn main" id="parse">Parsiraj</button>
-      <label class="muted">Fajl <input type="file" id="file" accept=".json,.txt,application/json"></label>
-      <button type="button" class="btn" id="example">Ubaci izmišljen primer</button></div>
-    <div id="result" aria-live="polite"></div>`;
-  const $ = s => app.querySelector(s), source = $("#source"), box = $("#result");
-  let parsed = null;
+  app.innerHTML = `<h1>Dodaj nalog</h1>
+    <p>Dodaje se ceo nalog sa kartama, onako kako stiže sa API-ja.</p>
+    <div class="tabs" role="tablist" aria-label="Način dodavanja">
+      <button type="button" role="tab" id="tab-one" aria-controls="one">Jedan nalog</button>
+      <button type="button" role="tab" id="tab-many" aria-controls="many">Više fajlova</button></div>
+    <div id="one" role="tabpanel" aria-labelledby="tab-one">
+      <label class="muted" for="source">Nalepi JSON ili izaberi fajl</label>
+      <textarea id="source" spellcheck="false" placeholder='{ "totalOrders": 18, "orders": [ … ] }'></textarea>
+      <div class="actions"><button type="button" class="btn main" id="parse">Parsiraj</button>
+        <label class="muted">Fajl <input type="file" id="file" accept=".json,.txt,application/json"></label>
+        <button type="button" class="btn" id="example">Ubaci izmišljen primer</button></div>
+      <div id="result" aria-live="polite"></div></div>
+    <div id="many" role="tabpanel" aria-labelledby="tab-many">
+      <p class="muted">Jedan fajl je jedan nalog. Ako nalog već postoji, dodaje se samo razlika.</p>
+      <label class="muted">Izaberi više fajlova odjednom <input type="file" id="files" multiple accept=".json,.txt,application/json"></label>
+      <div id="bulk" aria-live="polite"></div></div>`;
+  makeTabs(() => {})("one");
+  setupOne();
+  setupMany();
+}
 
-  function preview() {
-    parsed = null;
-    try { parsed = Parser.parse(source.value); }
+function setupOne() {
+  const $ = s => app.querySelector(s), source = $("#source"), box = $("#result");
+  let parsed = null, info = null;
+
+  function check() {
+    parsed = info = null;
+    let p;
+    try { p = Parser.parse(source.value); }
     catch (ex) { box.innerHTML = message("bad", esc(ex.message)); return; }
-    const existing = new Set(D.orders.map(o => o.order_id));
-    const users = [...new Set(parsed.orders.map(x => x.account))];
-    const missing = parsed.total !== null && parsed.total > parsed.raws.length
-      ? message("warn", `Nalog ima ukupno ${parsed.total} karata, a ovde ih je ${parsed.raws.length}. Odgovor stiže po stranama, pa dodaj i ostale.`) : "";
-    const errors = parsed.errors.length ? message("bad", `Nije moglo da se pročita: ${parsed.errors.length}<ul>${parsed.errors.map(e =>
-      `<li>${esc(e.order_id || `karta br. ${e.index + 1}`)}: ${esc(e.error)}</li>`).join("")}</ul>`) : "";
-    box.innerHTML = `<h2>Pregled</h2><p>User ID: <strong>${users.join(", ") || "–"}</strong> · Pročitano karata: <strong>${parsed.orders.length}</strong></p>
-      ${missing}${errors}<div id="preview"></div>
-      ${parsed.orders.length ? `<div class="actions"><button type="button" class="btn main" id="add">Dodaj u prikaz</button>
-        <button type="button" class="btn" id="save">Preuzmi JSON fajl</button></div>` : ""}`;
+    if (!p.orders.length) { box.innerHTML = errorsHtml(p.errors) || message("bad", "U odgovoru nema nijedne karte."); return; }
+    const i = inspect(p, currentOrders(), currentAccounts());
+    if (i.exists) {
+      if (!i.fresh.length) openAccount(p.account, message("bad", `Greška: nalog ${p.account} već postoji sa ${i.have} karata, a u ovom odgovoru nema novih.${missingHtml(i)}`) + errorsHtml(p.errors));
+      else openAccount(p.account, message("warn", `Nalog ${p.account} već postoji i ima ${i.have} karata. Dodaće se samo razlika: ${i.fresh.length}.${missingHtml(i)}`) + errorsHtml(p.errors), { parsed: p, info: i });
+      return;
+    }
+    parsed = p;
+    info = i;
+    box.innerHTML = `<h2>Pregled</h2><p>User ID: <strong>${p.account}</strong> ${badge("ok", "Nov nalog")} · Karata: <strong>${i.fresh.length}</strong></p>
+      ${i.missing > 0 ? message("warn", missingHtml(i)) : ""}${errorsHtml(p.errors)}<div id="preview"></div>
+      <div class="actions"><button type="button" class="btn main" id="add">Dodaj nalog</button>
+        <button type="button" class="btn" id="save">Preuzmi JSON fajl</button></div>`;
     makeTable($("#preview"), [
       { key: "id", label: "Broj karte", value: x => x.order.order_id, html: x => esc(x.order.order_id) },
-      { key: "user", label: "User ID", value: x => x.account, html: x => x.account },
       { key: "kind", label: "Vrsta", value: x => x.order.kind, html: x => kindBadge(x.order.kind) },
       { key: "relation", label: "Relacija", value: x => x.stations[0].name, html: x => `${esc(x.stations[0].name)} – ${esc(x.stations[1].name)}` },
       { key: "date", label: "Važi", cls: "nowrap", desc: true, value: x => x.order.valid_from, html: x => span(x.order.valid_from, x.order.valid_to) },
       { key: "people", label: "Putnici", value: x => x.order.passengers[0]?.name, html: x => esc(x.order.passengers.map(p => p.name).join(", ")) },
       { key: "price", label: "Cena", num: true, desc: true, value: x => x.order.total, html: x => rsd(x.order.total) },
-      { key: "state", label: "Oznake", html: x => (existing.has(x.order.order_id) ? badge("warn", "Već postoji, zamenjuje se") : badge("ok", "Nova")) +
-        (x.order.status === 1 ? "" : badge("bad", "Nije plaćeno")) + realWarnings(x.order).map(w => badge("warn", w)).join("") },
-    ], { sort: "date", desc: true, rowClass: x => "row-" + x.order.kind, empty: "Nema nijedne ispravne karte." })(parsed.orders);
+      { key: "marks", label: "Oznake", html: x => (x.order.status === 1 ? "" : badge("bad", "Nije plaćeno")) + realWarnings(x.order).map(w => badge("warn", w)).join("") },
+    ], { sort: "date", desc: true, rowClass: x => "row-" + x.order.kind, empty: "Nema karata." })(i.fresh);
   }
 
-  function add() {
-    const r = Parser.merge(D, parsed);
-    prepare();
-    parsed = null;
-    source.value = "";
-    box.innerHTML = message("ok", `Dodato karata: ${r.added}. Zamenjeno: ${r.updated}.
-      ${r.accounts.map(id => `<a href="#/nalog/${id}">Otvori nalog ${id}</a>`).join(" · ")}`) +
-      `<p class="muted">Ovo se vidi samo dok ne osvežiš stranicu, jer aplikacija još nema bazu.</p>`;
-  }
-
-  // oblik koji ocekuje tools/build_dataset.py
-  function save() {
-    const users = [...new Set(parsed.orders.map(x => x.account))];
-    const known = users.length === 1 ? D.accounts.find(a => a.account_id === users[0])?.total_orders ?? 0 : 0;
-    const data = { totalOrders: parsed.total ?? Math.max(known, parsed.raws.length), orders: parsed.raws };
-    const link = document.createElement("a");
-    link.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: "application/json" }));
-    link.download = `orders_${users.join("_")}_${parsed.orders[0].order.order_id.replace(/[^\w-]/g, "")}.json`;
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-  }
-
-  $("#parse").addEventListener("click", preview);
-  $("#example").addEventListener("click", () => { source.value = JSON.stringify(EXAMPLE, null, 2); preview(); });
+  $("#parse").addEventListener("click", check);
+  $("#example").addEventListener("click", () => { source.value = JSON.stringify(EXAMPLE, null, 2); check(); });
   $("#file").addEventListener("change", async e => {
     const file = e.target.files[0];
     if (!file) return;
     source.value = await file.text();
     e.target.value = "";
-    preview();
+    check();
   });
-  source.addEventListener("input", () => { parsed = null; box.innerHTML = ""; });
+  source.addEventListener("input", () => { parsed = info = null; box.innerHTML = ""; });
   box.addEventListener("click", e => {
     if (!parsed) return;
-    if (e.target.id === "add") add();
-    else if (e.target.id === "save") save();
+    if (e.target.id === "add") addAccount(info);
+    else if (e.target.id === "save") saveFile(parsed);
+  });
+}
+
+function setupMany() {
+  const box = app.querySelector("#bulk");
+  let rows = [];
+
+  async function check(files) {
+    const list = [], known = currentOrders(), accounts = currentAccounts();
+    for (const file of files) {
+      const row = { file: file.name, account: null, info: null, errors: [], error: "" };
+      list.push(row);
+      try {
+        const p = Parser.parse(await file.text());
+        row.account = p.account;
+        row.errors = p.errors;
+        if (!p.orders.length) throw new Error(p.errors.length ? "Nijedna karta nije ispravna" : "Nema nijedne karte");
+        row.info = inspect(p, known, accounts);
+        // sledeci fajl istog naloga (sledeca strana) racuna i ove karte
+        row.info.fresh.forEach(x => known.add(x.order.order_id));
+        accounts.set(p.account, { loaded: row.info.have + row.info.fresh.length, total: row.info.total });
+      } catch (ex) { row.error = ex.message; }
+    }
+    rows = list;
+    draw();
+  }
+
+  const state = r => r.error ? "Greška" : !r.info.exists ? "Nov nalog" : r.info.fresh.length ? "Dopuna" : "Već postoji";
+  const STATE_CLASS = { "Greška": "bad", "Nov nalog": "ok", "Dopuna": "warn", "Već postoji": "bad" };
+  function noteHtml(r) {
+    if (r.error) return esc(r.error);
+    const parts = [];
+    if (r.info.exists) parts.push(r.info.fresh.length ? `Već ima ${r.info.have}, dodaje se razlika ${r.info.fresh.length}.` : `Već ima ${r.info.have}, nema novih karata.`);
+    if (r.info.missing > 0) parts.push(`Još fali: ${r.info.missing} od ${r.info.total}.`);
+    if (r.errors.length) parts.push(`Nije pročitano: ${r.errors.length} (${esc(r.errors.map(e => `${e.order_id || "karta br. " + (e.index + 1)}: ${e.error}`).join("; "))}).`);
+    return parts.join(" ");
+  }
+  const COLS = [
+    { key: "file", label: "Fajl", value: r => r.file, html: r => esc(r.file) },
+    { key: "account", label: "User ID", value: r => r.account ?? 0, html: r => r.account ?? "–" },
+    { key: "state", label: "Stanje", value: state, html: r => badge(STATE_CLASS[state(r)], state(r)) },
+    { key: "fresh", label: "Novih karata", num: true, desc: true, value: r => r.info?.fresh.length ?? 0, html: r => r.info?.fresh.length ?? 0 },
+    { key: "note", label: "Napomena", html: noteHtml },
+  ];
+
+  function draw() {
+    const useful = rows.filter(r => r.info?.fresh.length), count = sum(useful, r => r.info.fresh.length);
+    const accounts = new Set(useful.map(r => r.account)).size;
+    box.innerHTML = `<h2>Pregled</h2><p>Fajlova: <strong>${rows.length}</strong> · Naloga za dodavanje: <strong>${accounts}</strong> · Novih karata: <strong>${count}</strong></p>
+      <div id="bulk-list"></div><div class="actions">${count ? `<button type="button" class="btn main" id="add-all">Dodaj sve (${count})</button>` : ""}</div>`;
+    makeTable(box.querySelector("#bulk-list"), COLS, { sort: "file", empty: "Nije izabran nijedan fajl." })(rows);
+  }
+
+  app.querySelector("#files").addEventListener("change", async e => {
+    const files = [...e.target.files];
+    if (!files.length) return;
+    box.innerHTML = `<p class="muted">Čitam fajlove: ${files.length}</p>`;
+    await check(files);
+    e.target.value = "";
+  });
+  box.addEventListener("click", e => {
+    if (e.target.id !== "add-all") return;
+    const useful = rows.filter(r => r.info?.fresh.length), skipped = rows.length - useful.length;
+    const { added } = Parser.merge(D, useful.map(r => r.info.change));
+    prepare();
+    const ids = [...new Set(useful.map(r => r.account))];
+    rows = [];
+    box.innerHTML = message("ok", `Dodato karata: ${added}, naloga: ${ids.length}.${skipped ? ` Preskočeno fajlova: ${skipped}.` : ""}
+      <a href="#/nalozi">Otvori naloge</a>`) + TEMPORARY;
   });
 }

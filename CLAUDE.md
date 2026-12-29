@@ -19,9 +19,10 @@ db/schema.sql seed.sql queries.sql   relaciona šema, šifarnici, SQL za GET end
 docs/FORMAT.md           opis statičnog formata u data/ (OBAVEZNO pročitaj)
 docs/erd.html            interaktivni ER dijagram baze (otvori u browseru)
 docs/baza.html           struktura baze po tabovima: poslednje izmene, tabele, pogledi
-reference/station_coords.json   koordinate stanica (GeoNames), pravi ih tools/station_coords.py
+reference/station_coords.json   koordinate stanica (GeoNames + ručno uneto), pravi ih tools/station_coords.py
 reference/borders.js     granice država za mapu (Natural Earth)
-parser.js import.js      isti parser u browseru i stranica „Dodaj karte" (dodato važi do osvežavanja);
+parser.js import.js      isti parser u browseru i stranica „Dodaj nalog" (dodato važi do osvežavanja);
+                         dodaje se SAMO ceo nalog, nikad pojedinačna karta; za postojeći nalog samo razlika;
                          test proverava da parser.js i Python daju isti rezultat, menjaju se zajedno
 index.html app.js stations.js style.css   aplikacija: čist HTML/JS, otvara se duplim klikom, čita data/app-data.js
 samples/                 pravi primeri ulaza: 3 naloga, stanice, povlastice (XML)

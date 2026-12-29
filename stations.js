@@ -1,7 +1,7 @@
 "use strict";
 // Stranice Stanice (mapa i lista) i Povlastice. Koristi pomocne funkcije iz app.js.
 
-const PRECISION = { station: "Tačna stanica", place: "Mesto (grad/selo)", estimate: "Procena" };
+const PRECISION = { station: "Tačna stanica", place: "Mesto (grad/selo)", estimate: "Procena", manual: "Ručno uneto" };
 const located = s => s.lat != null;
 const dotClass = s => !s.in_catalog ? "extra" : s.tickets ? "used" : "unused";
 const stationMarks = s => (s.in_catalog ? "" : badge("warn", "Nije u katalogu")) + (located(s) ? "" : badge("bad", "Nema koordinata"));
@@ -165,7 +165,7 @@ function showStations() {
       <button type="button" role="tab" id="tab-list" aria-controls="list">Lista</button></div>
     <div id="map" role="tabpanel" aria-labelledby="tab-map"><div id="canvas"></div><div id="picked" aria-live="polite"></div>
       <div class="legend">${legend("used station", "Na našim kartama")}${legend("unused station", "Ostale")}${legend("extra station", "Nije u katalogu (Novi Beograd)")}</div>
-      <div class="legend">${legend("used station", `Tačna stanica (${count("station")})`)}${legend("used place", `Samo mesto (${count("place")})`)}${legend("used estimate", `Procena (${count("estimate")})`)}</div>
+      <div class="legend">${legend("used station", `Tačna stanica (${count("station")})`)}${legend("used place", `Samo mesto (${count("place")})`)}${legend("used manual", `Ručno uneto (${count("manual")})`)}${legend("used estimate", `Procena (${count("estimate")})`)}</div>
       <p class="muted">Koordinate: <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a> (CC BY 4.0). Granice: Natural Earth.</p></div>
     <div id="list" role="tabpanel" aria-labelledby="tab-list"></div>`;
   const $ = s => app.querySelector(s), form = $("form");
