@@ -1,4 +1,5 @@
 import json, pathlib, sys
+import xml.etree.ElementTree as ET
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from srbvoz_parser import parse_response
@@ -41,6 +42,23 @@ def test_every_reference_resolves(tmp_path):
                 assert l["train_id"] in tr and l["route_id"] in ro
             for p in o["passengers"]:
                 assert p["discount_code"] in di
+
+
+def test_samples_open_in_browser():
+    for f in S.glob("*.xml"):
+        ET.parse(f)                        # neispravan XML browser ne moze da prikaze
+
+
+def test_station_coords(tmp_path):
+    build(tmp_path, S / "stations.json", S / "povlastice.xml", ORDERS)
+    stations = json.loads((tmp_path / "stations.json").read_text(encoding="utf-8"))
+    located = [s for s in stations if s["lat"] is not None]
+    assert len(located) >= 415
+    for s in located:
+        assert s["coord_precision"] in ("station", "place", "estimate")
+        if not s["international"]:
+            assert 42.2 < s["lat"] < 46.2 and 18.8 < s["lon"] < 23.0, s
+    assert next(s for s in stations if s["id"] == 16003)["lat"]         # Novi Beograd
 
 
 def test_app_data_matches_json(tmp_path):

@@ -22,7 +22,8 @@ Profil = (nalog, legitimacija) ako ima legitimaciju, inace (nalog, TACNO ime).
 Imena se NE "ciste" (samo visak razmaka): Elena != Jelena, mala != velika slova.
 Novac je ceo broj (RSD). Vreme "HH:MM", datum "YYYY-MM-DD".
 """
-import json, os, re, sys
+import json, os, pathlib, sys
+import xml.etree.ElementTree as ET
 from collections import OrderedDict
 from datetime import datetime, timezone
 
@@ -43,13 +44,22 @@ def load_stations(path):
     return out
 
 
+COORDS = pathlib.Path(__file__).resolve().parents[1] / "reference" / "station_coords.json"   # pravi ga station_coords.py
+
+
+def add_coords(stations):
+    coords = json.loads(COORDS.read_text(encoding="utf-8"))
+    for s in stations.values():
+        c = coords.get(str(s["id"]), {})
+        s.update(lat=c.get("lat"), lon=c.get("lon"), coord_precision=c.get("precision"))
+
+
 def load_discounts(path):
     out = {}
-    text = open(path, encoding="utf-8-sig").read()
-    for part in re.split(r"smer=(?=\d)", text)[1:]:
-        smer = part[0]
-        for b in re.findall(r"<dtpovlastice .*?</dtpovlastice>", part, re.S):
-            r = dict(re.findall(r"<(\w+)>([^<]*)</", b))
+    for response in ET.parse(path).getroot().iter("odgovor"):
+        smer = response.get("smer")
+        for row in response.iter("dtpovlastice"):
+            r = {x.tag: x.text for x in row}
             code = int(r["SIFRA_POVLASTICE"])
             d = out.setdefault(code, {
                 "code": code, "source_id": int(r["ID_POVLASTICE"]), "name": _s(r["NAZIV"]),
@@ -189,6 +199,8 @@ def build(out_dir, stations_path, discounts_path, response_paths):
                 "client_uuid": o.client_uuid, "device_id": o.device_id, "os": o.os,
                 "app_version": o.app_version, "source": o.source, "warnings": o.warnings,
                 "passengers": pax, "legs": legs, "pass": pass_obj})
+
+    add_coords(stations)
 
     # ---- profil -> izlazni oblik (set -> broj), ravan indeks i sazetak po nalogu
     acct_profiles = {}

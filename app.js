@@ -38,6 +38,11 @@ function prepare() {
       if (o.status !== 1) x.unpaid++;
     }
   }
+  for (const x of [...D.stations, ...D.discounts]) x.tickets = 0;
+  for (const o of D.orders) {
+    for (const id of new Set([o.from_station, o.to_station])) stations.get(id).tickets++;
+    for (const code of new Set(o.passengers.map(p => p.discount_code))) if (code != null) discounts.get(code).tickets++;
+  }
   // najpre oni sa najvise karata
   for (const a of D.accounts)
     a.people = D.profiles.filter(p => p.account_id === a.account_id).sort((x, y) => y.orders - x.orders || compare(x.name, y.name));
@@ -50,7 +55,7 @@ function station(id) {
 
 // ---------- tabela: klik na zaglavlje sortira, strane po PAGE redova
 // cols: { key, label, value(red) za sortiranje, html(red), num, desc, cls }; kolona bez value se ne sortira
-function makeTable(box, cols, { sort, desc = false, detail, empty }) {
+function makeTable(box, cols, { sort, desc = false, detail, empty, rowClass = () => "" }) {
   let rows = [], page = 1;
   function draw() {
     const col = cols.find(c => c.key === sort);
@@ -63,7 +68,7 @@ function makeTable(box, cols, { sort, desc = false, detail, empty }) {
         ? `<th ${cls(c)} aria-sort="${c.key !== sort ? "none" : desc ? "descending" : "ascending"}"><button type="button" data-sort="${c.key}">${c.label}</button></th>`
         : `<th ${cls(c)}><span>${c.label}</span></th>`).join("") + "</tr></thead><tbody>" +
       sorted.slice((page - 1) * PAGE, page * PAGE).map(r =>
-        `<tr>${cols.map(c => `<td ${cls(c)}>${c.html(r)}</td>`).join("")}</tr>` +
+        `<tr class="${rowClass(r)}">${cols.map(c => `<td ${cls(c)}>${c.html(r)}</td>`).join("")}</tr>` +
         (detail ? `<tr class="detail" hidden><td colspan="${cols.length}">${detail(r)}</td></tr>` : "")).join("") +
       "</tbody></table></div>" + (pages > 1 ? `<div class="pager"><button type="button" class="btn" data-step="-1" ${page === 1 ? "disabled" : ""}>Prethodna</button>
         <span>${page} / ${pages}</span><button type="button" class="btn" data-step="1" ${page === pages ? "disabled" : ""}>Sledeća</button></div>` : "");
@@ -91,6 +96,31 @@ function makeTable(box, cols, { sort, desc = false, detail, empty }) {
     }
   });
   return list => { rows = list; page = 1; draw(); };
+}
+
+// ---------- tabovi: dugmad role=tab, svako pokazuje na svoj panel preko aria-controls
+function makeTabs(onOpen) {
+  const tabs = [...app.querySelectorAll("[role=tab]")];
+  const open = name => {
+    for (const b of tabs) {
+      const id = b.getAttribute("aria-controls"), on = id === name;
+      b.setAttribute("aria-selected", String(on));
+      b.tabIndex = on ? 0 : -1;
+      app.querySelector("#" + id).hidden = !on;
+    }
+    onOpen(name);
+  };
+  tabs.forEach((b, i) => {
+    b.addEventListener("click", () => open(b.getAttribute("aria-controls")));
+    b.addEventListener("keydown", e => {
+      const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+      if (!step) return;
+      const next = tabs[(i + step + tabs.length) % tabs.length];
+      open(next.getAttribute("aria-controls"));
+      next.focus();
+    });
+  });
+  return open;
 }
 
 const readForm = form => Object.fromEntries(new FormData(form));
@@ -252,7 +282,7 @@ function showProfile(id) {
   }).filter(Boolean);
   const places = key => [...new Set(tickets.map(t => t.order[key]))].map(s => [s, station(s)]).sort((a, b) => compare(a[1], b[1]));
   const codes = [...new Set(tickets.flatMap(t => t.codes))].map(c => [c, discounts.get(c)?.name || c]);
-  const stat = (label, value) => `<div><dt>${label}</dt><dd>${value}</dd></div>`;
+  const stat = (label, value, cls = "") => `<div class="${cls}"><dt>${label}</dt><dd>${value}</dd></div>`;
   const kindOption = (value, label, n) => `<label><input type="radio" name="kind" value="${value}" ${value ? "" : "checked"}><span>${label} (${n})</span></label>`;
 
   app.innerHTML = `<h1>${esc(p.name || "Bez imena")} ${p.kind === "dog" ? badge("warn", "Pas") : ""}</h1>
@@ -260,7 +290,7 @@ function showProfile(id) {
       ${p.legitimacija ? ` · Legitimacija ${esc(p.legitimacija)}` : ""}
       ${p.birth_dates.length ? ` · Datum rođenja: ${p.birth_dates.map(date).join(", ")}` : ""}
       ${p.birth_dates.length > 1 ? badge("warn", "Više datuma rođenja") : ""}</div>
-    <dl class="stats">${stat("Ukupno karata", p.orders)}${stat("Pojedinačne", p.single)}${stat("Pretplatne", p.pass)}
+    <dl class="stats">${stat("Ukupno karata", p.orders)}${stat("Pojedinačne", p.single, "stat-single")}${stat("Pretplatne", p.pass, "stat-pass")}
       ${stat("Nije plaćeno", p.unpaid)}${stat("Plaćeno ukupno", rsd(p.total_spent))}</dl>
     <div class="tabs" role="tablist" aria-label="Prikaz">
       <button type="button" role="tab" id="tab-tickets" aria-controls="tickets">Sve karte</button>
@@ -281,9 +311,9 @@ function showProfile(id) {
     <div id="tickets" role="tabpanel" aria-labelledby="tab-tickets"></div>
     <div id="relations" role="tabpanel" aria-labelledby="tab-relations"></div>`;
 
-  const $ = s => app.querySelector(s), form = $("form"), tabs = [...app.querySelectorAll("[role=tab]")];
-  const showTickets = makeTable($("#tickets"), TICKET_COLS, { sort: "date", desc: true, detail: ticketDetail, empty: "Nema karata za ove filtere." });
-  const showRelations = makeTable($("#relations"), RELATION_COLS, { sort: "count", desc: true, empty: "Nema plaćenih karata za ove filtere." });
+  const $ = s => app.querySelector(s), form = $("form");
+  const showTickets = makeTable($("#tickets"), TICKET_COLS, { sort: "date", desc: true, detail: ticketDetail, rowClass: t => "row-" + t.order.kind, empty: "Nema karata za ove filtere." });
+  const showRelations = makeTable($("#relations"), RELATION_COLS, { sort: "count", desc: true, rowClass: g => "row-" + g.kind, empty: "Nema plaćenih karata za ove filtere." });
   let tab = "tickets";
   const draw = () => {
     const f = readForm(form);
@@ -297,23 +327,8 @@ function showProfile(id) {
     showRelations(groups);
     $("#count").textContent = tab === "tickets" ? `Prikazano karata: ${rows.length} od ${tickets.length}`
       : `Relacija: ${groups.length}. Računaju se samo plaćene karte.`;
-    for (const b of tabs) {
-      const on = b.getAttribute("aria-controls") === tab;
-      b.setAttribute("aria-selected", String(on));
-      b.tabIndex = on ? 0 : -1;
-      $("#" + b.getAttribute("aria-controls")).hidden = !on;
-    }
   };
-  const openTab = name => { tab = name; draw(); };
-  tabs.forEach((b, i) => {
-    b.addEventListener("click", () => openTab(b.getAttribute("aria-controls")));
-    b.addEventListener("keydown", e => {
-      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-      const other = tabs[1 - i];
-      openTab(other.getAttribute("aria-controls"));
-      other.focus();
-    });
-  });
+  const openTab = makeTabs(name => { tab = name; draw(); });
   $("#relations").addEventListener("click", e => {
     const b = e.target.closest("[data-from]");
     if (!b) return;
@@ -322,27 +337,31 @@ function showProfile(id) {
     form.elements.kind.value = b.dataset.kind;
     form.elements.paid.value = "1";
     openTab("tickets");
-    tabs[0].focus();
+    $("#tab-tickets").focus();
   });
   form.addEventListener("reset", () => setTimeout(draw));   // posle sto browser vrati pocetne vrednosti
   onFilter(form, draw);
-  draw();
+  openTab("tickets");
 }
 
 // ---------- navigacija preko #adrese
 function route() {
   const [, view = "", arg = ""] = location.hash.split("/");
   document.querySelectorAll("nav a").forEach(a => {
-    const on = a.hash === (view === "nalozi" ? "#/nalozi" : "#/");
+    const on = a.hash === (["nalozi", "stanice", "povlastice"].includes(view) ? "#/" + view : "#/");
     a.classList.toggle("active", on);
     if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   });
   if (view === "nalozi") showAccounts();
   else if (view === "nalog") showProfiles(arg);
+  else if (view === "stanice") showStations();
+  else if (view === "povlastice") showDiscounts();
   else if (view === "profil") showProfile(decodeURIComponent(arg));
   else showProfiles();
   scrollTo(0, 0);
 }
 
-if (!D) app.innerHTML = "<p>Nedostaje data/app-data.js. Pokreni build iz README.md.</p>";
-else { prepare(); addEventListener("hashchange", route); route(); }
+function start() {
+  if (!D) app.innerHTML = "<p>Nedostaje data/app-data.js. Pokreni build iz README.md.</p>";
+  else { prepare(); addEventListener("hashchange", route); route(); }
+}

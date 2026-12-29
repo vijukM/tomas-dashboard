@@ -47,6 +47,13 @@ data/
   `birth_dates` (niz), pa se vidi da je ista osoba menjala datum.
 - Legitimacija je kartica za popust; ovde je koristimo i kao stabilan identitet kad postoji.
 
+## Stanice
+
+- `lat`, `lon`: koordinate iz GeoNames baze (CC BY 4.0), `null` ako mesto nije pouzdano nađeno.
+- `coord_precision`: `station` (baš ta stanica), `place` (grad/selo), `estimate` (procena između
+  susednih stanica na trasi).
+- Izvor je `reference/station_coords.json`; pravi ga `tools/station_coords.py`.
+
 ## Vrednosti
 
 - **Novac**: ceo broj u RSD (`base + supplement + reservation + other = total`).

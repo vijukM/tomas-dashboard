@@ -52,7 +52,7 @@ WHERE l.order_id = $1 AND l.leg_no = $2
 ORDER BY s.seq;
 
 -- GET /stations?search=&international=
-SELECT id, name, is_international
+SELECT id, name, is_international, in_catalog, latitude, longitude, coord_precision
 FROM stations
 WHERE ($1::text IS NULL OR name ILIKE '%' || $1 || '%')
   AND ($2::boolean IS NULL OR is_international = $2)

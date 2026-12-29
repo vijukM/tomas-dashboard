@@ -19,7 +19,9 @@ db/schema.sql seed.sql queries.sql   relaciona šema, šifarnici, SQL za GET end
 docs/FORMAT.md           opis statičnog formata u data/ (OBAVEZNO pročitaj)
 docs/erd.html            interaktivni ER dijagram baze (otvori u browseru)
 docs/baza.html           struktura baze po tabovima: poslednje izmene, tabele, pogledi
-index.html app.js style.css   aplikacija: čist HTML/JS, otvara se duplim klikom, čita data/app-data.js
+reference/station_coords.json   koordinate stanica (GeoNames), pravi ih tools/station_coords.py
+reference/borders.js     granice država za mapu (Natural Earth)
+index.html app.js stations.js style.css   aplikacija: čist HTML/JS, otvara se duplim klikom, čita data/app-data.js
 samples/                 pravi primeri ulaza: 3 naloga, stanice, povlastice (XML)
 tests/                   pytest
 data/                    GENERISANO — ne menjaj ručno, pokreni build
@@ -40,7 +42,8 @@ python -m pytest -q
 - Postoje **dva formata** `etkartadata`: noviji (sa `APP_VERSION`, `DEVICE_ID`, `OS`) i stariji
   (počinje sa `vozData`, nema uređaja, ima `rangs`, `napomena`, `br_slobodnih_mesta12`). Oba moraju da rade.
 - Stanice: `GET .../stanice` → niz `{sifra, naziv, sort_order, medjunarodna}` (427 komada).
-- Povlastice: `GET .../povlastice?smer=1` i `?smer=2` → .NET DataTable **XML**. Spajaju se u jednu
+- Povlastice: `GET .../povlastice?smer=1` i `?smer=2` → .NET DataTable **XML**.
+  U `samples/povlastice.xml` svaki odgovor stoji u svom `<odgovor smer="…">`, da fajl bude ispravan XML. Spajaju se u jednu
   tabelu; kolone `for_one_way`/`for_return` kažu u kom odgovoru se povlastica pojavljuje.
 
 ## Domenski model

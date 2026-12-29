@@ -1,6 +1,7 @@
-https://webapi1.srbvoz.rs/eKarta/api/povlastice?smer=1
-
-This XML file does not appear to have any style information associated with it. The document tree is shown below.
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Dva odgovora API-ja (smer=1 i smer=2) u jednom fajlu; sadrzaj odgovora nije menjan. -->
+<odgovori>
+<odgovor smer="1" url="https://webapi1.srbvoz.rs/eKarta/api/povlastice?smer=1">
 <DataTable xmlns="http://schemas.datacontract.org/2004/07/System.Data">
 <xs:schema xmlns="" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" id="NewDataSet">
 <xs:element name="NewDataSet" msdata:IsDataSet="true" msdata:MainDataTable="dtpovlastice" msdata:UseCurrentLocale="true">
@@ -73,11 +74,8 @@ This XML file does not appear to have any style information associated with it. 
 </NewDataSet>
 </diffgr:diffgram>
 </DataTable>
-
-
-
-https://webapi1.srbvoz.rs/eKarta/api/povlastice?smer=2
-This XML file does not appear to have any style information associated with it. The document tree is shown below.
+</odgovor>
+<odgovor smer="2" url="https://webapi1.srbvoz.rs/eKarta/api/povlastice?smer=2">
 <DataTable xmlns="http://schemas.datacontract.org/2004/07/System.Data">
 <xs:schema xmlns="" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" id="NewDataSet">
 <xs:element name="NewDataSet" msdata:IsDataSet="true" msdata:MainDataTable="dtpovlastice" msdata:UseCurrentLocale="true">
@@ -150,5 +148,5 @@ This XML file does not appear to have any style information associated with it. 
 </NewDataSet>
 </diffgr:diffgram>
 </DataTable>
-
-
+</odgovor>
+</odgovori>

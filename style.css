@@ -2,14 +2,14 @@
   color-scheme: light dark;
   --bg: #f3f5f8; --card: #fff; --soft: #eef1f5; --text: #1b1f24; --muted: #56606c;
   --line: #d9dde3; --accent: #0b57b0; --on-accent: #fff;
-  --single: #0b57b0; --single-bg: #e3eefb; --pass: #6b3fa0; --pass-bg: #f0e8fa;
+  --single: #fff; --single-bg: #1765c1; --pass: #fff; --pass-bg: #b3470b;
   --bad: #a8201a; --bad-bg: #fde8e6; --warn: #7a5200; --warn-bg: #fdf0d2;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #14171b; --card: #1e2227; --soft: #282d34; --text: #e8eaed; --muted: #a8b0ba;
     --line: #373d45; --accent: #8ab8f5; --on-accent: #10233d;
-    --single: #a5cbfb; --single-bg: #1c3350; --pass: #d3b8f7; --pass-bg: #38274f;
+    --single: #08213f; --single-bg: #7db4f7; --pass: #3b1600; --pass-bg: #ffa763;
     --bad: #ffb0a9; --bad-bg: #4d2220; --warn: #f7d486; --warn-bg: #46360f;
   }
 }
@@ -67,13 +67,22 @@ h1 { font-size: 1.6rem; margin: 12px 0 4px; overflow-wrap: anywhere; }
 .grid [aria-sort=descending] button::after { content: " ↓"; color: var(--accent); }
 .grid > * > tr > .num { text-align: right; white-space: nowrap; }
 .grid > * > tr > .nowrap { white-space: nowrap; }
-.grid > tbody > tr:not(.detail):hover > td { background: var(--soft); }
 .grid .detail > td { background: var(--soft); }
 .badge { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: .82rem; font-weight: 600; white-space: nowrap; margin: 1px 2px 1px 0; }
 .single { color: var(--single); background: var(--single-bg); }
 .pass { color: var(--pass); background: var(--pass-bg); }
 .bad { color: var(--bad); background: var(--bad-bg); }
 .warn { color: var(--warn); background: var(--warn-bg); }
+/* pojedinacna = plava, pretplatna = narandzasta, svuda isto */
+.grid > tbody > .row-single > td:first-child { box-shadow: inset 5px 0 var(--single-bg); }
+.grid > tbody > .row-pass > td:first-child { box-shadow: inset 5px 0 var(--pass-bg); }
+.grid > tbody > .row-single > td { background: color-mix(in srgb, var(--single-bg) 7%, var(--card)); }
+.grid > tbody > .row-pass > td { background: color-mix(in srgb, var(--pass-bg) 9%, var(--card)); }
+.grid > tbody > tr:not(.detail):hover > td { background: var(--soft); }
+.stats .stat-single { border-left: 5px solid var(--single-bg); }
+.stats .stat-pass { border-left: 5px solid var(--pass-bg); }
+.segment input[value=single]:checked + span { color: var(--single); background: var(--single-bg); }
+.segment input[value=pass]:checked + span { color: var(--pass); background: var(--pass-bg); }
 .pager { display: flex; align-items: center; gap: 12px; margin: 12px 0; }
 .detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px 32px; }
 .detail dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 14px; margin: 0; }
@@ -81,6 +90,29 @@ h1 { font-size: 1.6rem; margin: 12px 0 4px; overflow-wrap: anywhere; }
 .detail dd { margin: 0; overflow-wrap: anywhere; }
 .stops { width: 100%; border-collapse: collapse; }
 .stops th, .stops td { text-align: left; padding: 3px 8px 3px 0; border-bottom: 1px solid var(--line); }
+
+/* mapa stanica */
+.map { position: relative; background: var(--soft); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.map svg { display: block; width: 100%; height: min(72vh, 720px); touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.map svg.drag { cursor: grabbing; }
+.map path { fill: var(--bg); stroke: var(--muted); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: .6; }
+.map .home { fill: var(--card); stroke: var(--text); opacity: 1; }
+.map .disputed { stroke-dasharray: 5 4; }
+.dot { cursor: pointer; stroke: var(--card); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.dot.unused { fill: var(--muted); }
+.dot.used { fill: var(--accent); }
+.dot.extra { fill: var(--pass-bg); fill-opacity: 1 !important; }
+.dot.place { fill-opacity: .55; }
+.dot.estimate { fill-opacity: .15; stroke: var(--text); }
+.dot.on { stroke: var(--text); stroke-width: 3; fill-opacity: 1; }
+.dot:focus-visible { outline: none; stroke: var(--text); stroke-width: 3; }
+.map text { fill: var(--text); stroke: var(--card); stroke-width: .25em; paint-order: stroke; pointer-events: none; }
+.map .zoom { position: absolute; right: 10px; top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.map .zoom .btn { min-width: 40px; min-height: 40px; font-size: 1.05rem; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 10px 0; font-size: .9rem; }
+.legend svg { width: 14px; height: 14px; vertical-align: -2px; margin-right: 5px; }
+#picked { min-height: 4.5em; margin: 10px 0; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
 
 @media (max-width: 700px) {
   .grid { font-size: .9rem; }
