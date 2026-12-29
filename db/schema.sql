@@ -92,11 +92,12 @@ CREATE TABLE passengers (
     account_id   integer NOT NULL REFERENCES accounts,
     kind         text NOT NULL CHECK (kind IN ('person', 'dog')),
     full_name    text NOT NULL,
-    birth_date   date,
     document_no  text                       -- broj legitimacije: licni podatak
 );
-CREATE UNIQUE INDEX passengers_identity ON passengers
-    (account_id, kind, full_name, COALESCE(birth_date, '0001-01-01'::date), COALESCE(document_no, ''));
+-- Putnik = legitimacija, inace TACNO ime (isto pravilo kao u data/). Datum rodjenja je na karti
+-- (order_passengers), jer ista osoba ume da ima razlicite datume.
+CREATE UNIQUE INDEX passengers_by_document ON passengers (account_id, document_no) WHERE document_no IS NOT NULL;
+CREATE UNIQUE INDEX passengers_by_name     ON passengers (account_id, full_name)   WHERE document_no IS NULL;
 CREATE INDEX ON passengers USING gin (full_name gin_trgm_ops);
 
 -- ============ PORUDZBINE ============
@@ -107,6 +108,7 @@ CREATE TABLE orders (
     kind             text NOT NULL CHECK (kind IN ('single', 'pass')),
     purchased_at     timestamptz NOT NULL,
     status_code      smallint NOT NULL,     -- 1 = placeno, 9 = verovatno neuspelo
+    is_paid          boolean NOT NULL GENERATED ALWAYS AS (status_code = 1) STORED,
     total            numeric(12,2) NOT NULL CHECK (total >= 0),
     is_return        boolean NOT NULL,
     via              integer NOT NULL,
@@ -120,6 +122,7 @@ CREATE TABLE orders (
     passenger_count  smallint NOT NULL,
     eur_rate         numeric(12,4),
     with_register    smallint,
+    hash             text,
     client_uuid      text,
     device_id        text,
     os               text,
@@ -151,6 +154,13 @@ CREATE TABLE order_legs (
     free_seats_1st  integer,
     free_seats_2nd  integer,
     note            text,                   -- napomena o vozu (npr. dani nevoženja); cesto prazno
+    note_en         text,
+    price_type      smallint,               -- vrsta_cene
+    traffic_type    text,                   -- vrsta_saobracaja
+    single_ticket   smallint,               -- pojedinacna_karta
+    accompanied_car smallint,               -- praceniauto
+    couchette       smallint,               -- kusetpostelja
+    reservation_flag smallint,              -- rezervacija_DA_NE
     PRIMARY KEY (order_id, leg_no),
     FOREIGN KEY (order_id, kind) REFERENCES orders (order_id, kind) ON DELETE CASCADE,
     FOREIGN KEY (route_id, train_id) REFERENCES train_routes (id, train_id)
@@ -167,6 +177,7 @@ CREATE TABLE order_passes (
     ic_km                 integer,          -- km_za_IC_IR_Rex
     has_transfer          boolean NOT NULL,
     reservation_possible  boolean NOT NULL,
+    can_choose_start      boolean,          -- promeni_vazi_od: da li kupac bira pocetak vazenja
     FOREIGN KEY (order_id, kind) REFERENCES orders (order_id, kind) ON DELETE CASCADE
 );
 
@@ -174,6 +185,8 @@ CREATE TABLE order_passengers (
     order_id       text NOT NULL REFERENCES orders ON DELETE CASCADE,
     passenger_no   smallint NOT NULL,
     passenger_id   bigint NOT NULL REFERENCES passengers,
+    full_name      text NOT NULL,           -- ime tacno kako pise na toj karti
+    birth_date     date,                    -- datum rodjenja unet za tu kartu
     discount_code  integer REFERENCES discounts,
     PRIMARY KEY (order_id, passenger_no)
 );
@@ -202,7 +215,7 @@ CREATE TABLE order_raw (
 
 -- ============ POGLEDI ============
 CREATE VIEW v_orders AS
-SELECT o.order_id, o.account_id, o.kind, o.purchased_at, o.status_code = 1 AS is_paid, o.total,
+SELECT o.order_id, o.account_id, o.kind, o.purchased_at, o.is_paid, o.total,
        sf.name AS from_station, st.name AS to_station,
        rf.name || ' - ' || rt.name AS tariff_relation, o.relation_km,
        o.valid_from, o.valid_to, o.travel_class,
@@ -234,7 +247,7 @@ SELECT op.passenger_id, p.full_name, p.kind AS passenger_kind,
        l.train_number, t.type AS train_type, l.route_id, l.departure, l.arrival,
        COALESCE(NULLIF(l.travel_class, 0), o.travel_class) AS travel_class,
        pp.name AS pass_product, d.name AS discount,
-       pr.total AS price, o.status_code = 1 AS is_paid, o.purchased_at
+       pr.total AS price, o.is_paid, o.purchased_at
 FROM order_passengers op
 JOIN passengers p ON p.id = op.passenger_id
 JOIN orders o ON o.order_id = op.order_id
@@ -249,23 +262,57 @@ LEFT JOIN LATERAL (SELECT sum(x.total) AS total FROM order_prices x
                    WHERE x.order_id = op.order_id AND x.passenger_no = op.passenger_no
                      AND x.leg_no = COALESCE(l.leg_no, 0)) pr ON true;
 
--- Lista putnika; broji samo placene karte. Bez legitimacije i datuma rodjenja.
-CREATE VIEW v_passengers AS
-SELECT p.id, p.full_name, p.kind,
-       count(DISTINCT o.order_id) AS orders,
-       COALESCE(sum(pr.total), 0) AS total_spent,
-       max(o.valid_from) AS last_travel_date
+CREATE VIEW v_passengers AS                 -- ekran Putnici i brojke na detaljima putnika
+SELECT p.id, p.account_id, p.full_name, p.kind,
+       count(o.order_id)                                  AS orders,
+       count(o.order_id) FILTER (WHERE o.kind = 'single') AS single_orders,
+       count(o.order_id) FILTER (WHERE o.kind = 'pass')   AS pass_orders,
+       count(o.order_id) FILTER (WHERE NOT o.is_paid)     AS unpaid_orders,
+       COALESCE(sum(t.price) FILTER (WHERE o.is_paid), 0) AS total_spent,
+       max(o.valid_from)                                  AS last_travel_date
 FROM passengers p
-LEFT JOIN order_passengers op ON op.passenger_id = p.id
-LEFT JOIN orders o ON o.order_id = op.order_id AND o.status_code = 1
-LEFT JOIN LATERAL (SELECT sum(x.total) AS total FROM order_prices x
-                   WHERE x.order_id = o.order_id AND x.passenger_no = op.passenger_no) pr ON true
+LEFT JOIN (SELECT op.passenger_id, op.order_id, sum(pr.total) AS price
+           FROM order_passengers op LEFT JOIN order_prices pr USING (order_id, passenger_no)
+           GROUP BY 1, 2) t ON t.passenger_id = p.id
+LEFT JOIN orders o ON o.order_id = t.order_id
 GROUP BY p.id;
+
+CREATE VIEW v_accounts AS                   -- ekran Nalozi; prvi je putnik sa najvise karata
+SELECT a.id AS user_id, a.total_orders, o.loaded_orders, o.single_orders, o.pass_orders, o.paid_total,
+       COALESCE(o.loaded_orders < a.total_orders, false) AS is_incomplete, p.passenger_names
+FROM accounts a
+LEFT JOIN LATERAL (SELECT count(*) AS loaded_orders,
+                          count(*) FILTER (WHERE kind = 'single') AS single_orders,
+                          count(*) FILTER (WHERE kind = 'pass')   AS pass_orders,
+                          COALESCE(sum(total) FILTER (WHERE is_paid), 0) AS paid_total
+                   FROM orders WHERE account_id = a.id) o ON true
+LEFT JOIN LATERAL (SELECT array_agg(full_name ORDER BY orders DESC, full_name) AS passenger_names
+                   FROM v_passengers WHERE account_id = a.id) p ON true;
+
+CREATE VIEW v_passenger_relations AS        -- tab "Po relacijama"; samo placene karte
+SELECT op.passenger_id, o.from_station_id, o.to_station_id, o.kind,
+       count(DISTINCT o.order_id) AS tickets, min(o.valid_from) AS first_date,
+       max(o.valid_to) AS last_date, sum(pr.total) AS total
+FROM order_passengers op
+JOIN orders o USING (order_id)
+JOIN order_prices pr USING (order_id, passenger_no)
+WHERE o.is_paid
+GROUP BY 1, 2, 3, 4;
+
+CREATE VIEW v_order_marks AS                -- kolona "Oznake": sta je na karti drugacije
+SELECT o.order_id, NOT o.is_paid AS is_unpaid,
+       (r.from_station_id, r.to_station_id) <> (o.from_station_id, o.to_station_id) AS tariff_differs,
+       o.passenger_count > 1 AS has_more_passengers,
+       NOT (sf.in_catalog AND st.in_catalog) AS station_not_in_catalog
+FROM orders o
+JOIN relations r ON r.id = o.relation_id
+JOIN stations sf ON sf.id = o.from_station_id
+JOIN stations st ON st.id = o.to_station_id;
 
 CREATE VIEW v_monthly_spend AS
 SELECT account_id, date_trunc('month', purchased_at AT TIME ZONE 'Europe/Belgrade')::date AS month,
        kind, count(*) AS orders, sum(total) AS total
-FROM orders WHERE status_code = 1
+FROM orders WHERE is_paid
 GROUP BY 1, 2, 3;
 
 COMMIT;

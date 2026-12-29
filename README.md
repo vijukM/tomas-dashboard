@@ -16,7 +16,7 @@ python -m pytest -q
 ```
 
 - Format podataka: [docs/FORMAT.md](docs/FORMAT.md)
-- Struktura baze (za kasnije): otvori `docs/erd.html`
+- Struktura baze (za kasnije): otvori `docs/baza.html` (tabele i izmene) ili `docs/erd.html` (dijagram veza)
 - Kontekst i zadaci za Claude Code: [CLAUDE.md](CLAUDE.md)
 
 Repo drži **privatnim**: primeri sadrže imena, datume rođenja i brojeve legitimacija.

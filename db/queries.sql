@@ -23,13 +23,20 @@ WHERE passenger_id = $1
 ORDER BY travel_date DESC, order_id DESC, leg_no
 LIMIT $7 OFFSET $8;
 
--- GET /passengers/{id}/routes  (sazetak: svaka relacija jednom)
-SELECT from_station, to_station, ticket_kind, count(*) AS tickets,
-       min(travel_date) AS first_date, max(valid_to) AS last_date, sum(price) AS total
-FROM v_passenger_trips
-WHERE passenger_id = $1 AND is_paid
-GROUP BY from_station_id, from_station, to_station_id, to_station, ticket_kind
-ORDER BY tickets DESC, from_station, to_station;
+-- GET /passengers/{id}/routes  (sazetak: svaka relacija jednom, samo placene karte)
+SELECT sf.name AS from_station, st.name AS to_station, r.kind AS ticket_kind,
+       r.tickets, r.first_date, r.last_date, r.total
+FROM v_passenger_relations r
+JOIN stations sf ON sf.id = r.from_station_id
+JOIN stations st ON st.id = r.to_station_id
+WHERE r.passenger_id = $1
+ORDER BY r.tickets DESC, from_station, to_station;
+
+-- GET /accounts  (User ID i putnici, prvi je onaj sa najvise karata)
+SELECT * FROM v_accounts ORDER BY loaded_orders DESC, user_id;
+
+-- GET /orders/{orderId}/marks  (sta je na karti drugacije)
+SELECT * FROM v_order_marks WHERE order_id = $1;
 
 -- GET /orders/{orderId}/stops?leg=1  (stanice kroz koje je voz prosao na toj voznji)
 SELECT s.seq, st.id AS station_id, st.name, s.arrival, s.departure

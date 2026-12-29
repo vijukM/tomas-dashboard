@@ -11,7 +11,7 @@ import sys
 import psycopg
 from psycopg.types.json import Jsonb
 
-from srbvoz_parser import Order, ParseResult, parse_response
+from srbvoz_parser import Order, ParseResult, _i, _lower_keys, _s, parse_response
 
 
 def _upsert(cur, table: str, keys: dict, values: dict | None = None) -> None:
@@ -42,18 +42,20 @@ def _route_id(cur, train) -> int | None:
 
 
 def _passenger_id(cur, account_id: int, p) -> int:
-    args = (account_id, p.kind, p.name, p.birth_date, p.document_no)
-    cur.execute("INSERT INTO passengers (account_id, kind, full_name, birth_date, document_no) "
-                "VALUES (%s, %s, %s, %s, %s) ON CONFLICT DO NOTHING RETURNING id", args)
-    if row := cur.fetchone():
-        return row[0]
-    cur.execute("SELECT id FROM passengers WHERE account_id = %s AND kind = %s AND full_name = %s "
-                "AND birth_date IS NOT DISTINCT FROM %s::date "
-                "AND document_no IS NOT DISTINCT FROM %s::text", args)
+    """Putnik = legitimacija, inace tacno ime (db/schema.sql: passengers_by_document / _by_name)."""
+    conflict = ("(account_id, document_no) WHERE document_no IS NOT NULL" if p.document_no
+                else "(account_id, full_name) WHERE document_no IS NULL")
+    cur.execute("INSERT INTO passengers (account_id, kind, full_name, document_no) VALUES (%s, %s, %s, %s) "
+                f"ON CONFLICT {conflict} DO UPDATE SET full_name = EXCLUDED.full_name RETURNING id",
+                (account_id, p.kind, p.name, p.document_no))
     return cur.fetchone()[0]
 
 
 def save_order(cur, o: Order) -> None:
+    # polja koja parser ne izdvaja, a cuvamo ih (u uzorku su uglavnom ista ili prazna)
+    etk = o.raw["etkartadata"]
+    etk = _lower_keys(json.loads(etk) if isinstance(etk, str) else etk)
+
     # 1) sifarnici
     stations = [o.from_station, o.to_station, o.relation.from_station, o.relation.to_station]
     stations += [s.station for l in o.legs if l.train for s in l.train.stops]
@@ -72,13 +74,15 @@ def save_order(cur, o: Order) -> None:
         "from_station_id": o.from_station.id, "to_station_id": o.to_station.id,
         "relation_id": o.relation.id, "relation_km": o.relation.km,
         "passenger_count": o.passenger_count, "eur_rate": o.eur_rate,
-        "with_register": o.with_register, "client_uuid": o.client_uuid, "device_id": o.device_id,
+        "with_register": o.with_register, "hash": _s(o.raw.get("hash")), "client_uuid": o.client_uuid, "device_id": o.device_id,
         "os": o.os, "app_version": o.app_version, "source": o.source, "warnings": o.warnings})
     for t in ("order_legs", "order_passes", "order_passengers"):
         cur.execute(f"DELETE FROM {t} WHERE order_id = %s", (o.order_id,))
 
     # 3) voznje ili pretplatna
     for l in o.legs:
+        voz = etk["vozdata"].get("voz" if l.leg_no == 1 else "vozp")
+        voz = voz if isinstance(voz, dict) else {}
         route_id = None
         if t := l.train:
             _upsert(cur, "trains", {"id": t.id}, {
@@ -90,7 +94,11 @@ def save_order(cur, o: Order) -> None:
             "train_id": t.id if t else None, "route_id": route_id, "train_number": l.train_number,
             "travel_date": l.travel_date, "travel_class": l.travel_class, "departure": l.departure,
             "arrival": l.arrival, "full_price": l.full_price, "note": l.note,
-            "free_seats_1st": l.free_seats_1st, "free_seats_2nd": l.free_seats_2nd})
+            "free_seats_1st": l.free_seats_1st, "free_seats_2nd": l.free_seats_2nd,
+            "note_en": _s(voz.get("napomenae")), "price_type": _i(voz.get("vrsta_cene")),
+            "traffic_type": _s(voz.get("vrsta_saobracaja")), "single_ticket": _i(voz.get("pojedinacna_karta")),
+            "accompanied_car": _i(voz.get("praceniauto")), "couchette": _i(voz.get("kusetpostelja")),
+            "reservation_flag": _i(voz.get("rezervacija_da_ne"))})
     if p := o.pass_info:
         _upsert(cur, "pass_categories", {"id": p.category_id}, {"name": p.category_name})
         _upsert(cur, "pass_products", {"code": p.product_code},
@@ -100,7 +108,8 @@ def save_order(cur, o: Order) -> None:
         _insert(cur, "order_passes", {
             "order_id": o.order_id, "product_code": p.product_code, "category_id": p.category_id,
             "tier_id": p.tier_id, "ic_km": p.ic_km, "has_transfer": p.has_transfer,
-            "reservation_possible": p.reservation_possible})
+            "reservation_possible": p.reservation_possible,
+            "can_choose_start": bool(etk["pretplatnakarta"]["dtcenemes"].get("promeni_vazi_od"))})
 
     # 4) putnici i cene
     for p in o.passengers:
@@ -109,7 +118,8 @@ def save_order(cur, o: Order) -> None:
                         (p.discount_code, f"Nepoznata povlastica {p.discount_code}"))
         _insert(cur, "order_passengers", {
             "order_id": o.order_id, "passenger_no": p.no,
-            "passenger_id": _passenger_id(cur, o.user_id, p), "discount_code": p.discount_code})
+            "passenger_id": _passenger_id(cur, o.user_id, p), "discount_code": p.discount_code,
+            "full_name": p.name, "birth_date": p.birth_date})
         for n, c in enumerate(p.prices, 1):
             _insert(cur, "order_prices", {
                 "order_id": o.order_id, "passenger_no": p.no, "item_no": n, "leg_no": c.leg_no,
