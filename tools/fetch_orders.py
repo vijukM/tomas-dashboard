@@ -61,6 +61,18 @@ REFRESH_TOKEN = ""   # vrednost polja refresh_token, npr. "eyJhbGciOi..."
 COOKIE        = ""   # (opciono) ceo "Cookie" red iz browsera umesto gornja dva polja
 # ------------------------------------------------------------------------------
 
+# --- AUTOMATSKA OBNOVA TOKENA (kad auth_token istekne / server vrati 401) ------
+# Ako server sam produzava token (Set-Cookie u odgovoru), skripta to vec hvata i
+# nista ne moras. Ovo je za slucaj kad ipak dobijes 401: tada skripta pozove
+# refresh adresu sa refresh_token-om, dobije nov auth_token i ponovi taj nalog.
+# Popuni iz F12 -> Network (zahtev koji obnavlja token). Prazno = bez auto-obnove.
+REFRESH_URL        = _env("SRBVOZ_REFRESH_URL", "")          # npr. ".../api/user/RefreshToken"
+REFRESH_METHOD     = _env("SRBVOZ_REFRESH_METHOD", "POST")   # "POST" ili "GET"
+REFRESH_SEND       = _env("SRBVOZ_REFRESH_SEND", "json")     # json | form | query | cookie
+REFRESH_FIELD      = _env("SRBVOZ_REFRESH_FIELD", "refresh_token")   # ime polja koje se salje
+REFRESH_TOKEN_PATH = _env("SRBVOZ_REFRESH_TOKEN_PATH", "auth_token") # gde je nov token u odgovoru
+# ------------------------------------------------------------------------------
+
 PAUSE       = float(_env("SRBVOZ_PAUSE", "0.3"))   # pauza (sekunde) izmedju zahteva
 PAGE_NUMBER = 1                                     # uvek prva strana
 TIMEOUT     = 30                                    # timeout jednog zahteva (s)
@@ -90,11 +102,87 @@ if not COOKIE:
     if REFRESH_TOKEN:
         _parts.append("refresh_token=" + REFRESH_TOKEN)
     COOKIE = "; ".join(_parts)
-if COOKIE:
-    HEADERS["Cookie"] = COOKIE
-else:
+if not COOKIE:
     print("UPOZORENJE: nije postavljen AUTH_TOKEN/REFRESH_TOKEN (ni COOKIE) u kodu. "
           "Ako API trazi prijavu, dobices TOKEN(10).", file=sys.stderr)
+
+
+def parse_cookie(s):
+    jar = {}
+    for part in s.split(";"):
+        part = part.strip()
+        if "=" in part:
+            k, v = part.split("=", 1)
+            jar[k.strip()] = v.strip()
+    return jar
+
+
+# Tekuci kolacici. Azuriraju se iz Set-Cookie (ako server produzava token) i pri obnovi.
+COOKIE_JAR = parse_cookie(COOKIE)
+
+
+def cookie_header():
+    return "; ".join(f"{k}={v}" for k, v in COOKIE_JAR.items())
+
+
+def update_from_set_cookie(resp):
+    """Ako odgovor donese nove kolacice (Set-Cookie), zapamti ih za sledece zahteve."""
+    try:
+        raws = resp.headers.get_all("Set-Cookie") or []
+    except Exception:
+        raws = []
+    for sc in raws:
+        first = sc.split(";", 1)[0]
+        if "=" in first:
+            k, v = first.split("=", 1)
+            k, v = k.strip(), v.strip()
+            if v and v.lower() not in ("deleted", "null"):
+                COOKIE_JAR[k] = v
+
+
+def dig(obj, path):
+    """Izvuci string iz ugnjezdenog JSON-a po putanji 'a.b.c'."""
+    for key in path.split("."):
+        if isinstance(obj, dict) and key in obj:
+            obj = obj[key]
+        else:
+            return None
+    return obj if isinstance(obj, str) else None
+
+
+def try_refresh():
+    """Obnovi auth_token preko refresh_token. Vraca True ako se token promenio."""
+    rt = COOKIE_JAR.get("refresh_token") or REFRESH_TOKEN
+    if not REFRESH_URL or not rt:
+        return False
+    old = COOKIE_JAR.get("auth_token")
+    try:
+        headers = {k: v for k, v in HEADERS.items()}
+        if COOKIE_JAR:
+            headers["Cookie"] = cookie_header()
+        data, url = None, REFRESH_URL
+        if REFRESH_SEND == "json":
+            headers["Content-Type"] = "application/json"
+            data = json.dumps({REFRESH_FIELD: rt}).encode()
+        elif REFRESH_SEND == "form":
+            headers["Content-Type"] = "application/x-www-form-urlencoded"
+            data = urllib.parse.urlencode({REFRESH_FIELD: rt}).encode()
+        elif REFRESH_SEND == "query":
+            url += ("&" if "?" in url else "?") + urllib.parse.urlencode({REFRESH_FIELD: rt})
+        # "cookie": refresh_token vec ide kroz Cookie zaglavlje
+        req = urllib.request.Request(url, data=data, headers=headers, method=REFRESH_METHOD)
+        with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+            raw = r.read().decode("utf-8", "replace")
+            update_from_set_cookie(r)
+        try:
+            new = dig(json.loads(raw), REFRESH_TOKEN_PATH)
+        except Exception:
+            new = None
+        if new:
+            COOKIE_JAR["auth_token"] = new
+        return bool(COOKIE_JAR.get("auth_token")) and COOKIE_JAR.get("auth_token") != old
+    except Exception:
+        return False
 
 # nas status: (sifra, kod, boja)   boja: g=zeleno, y=zuto, r=crveno
 S_ALL   = ("OK_SVE",            0, "g")   # uzete sve karte naloga
@@ -119,21 +207,30 @@ def paint(boja, s):
     return f"\033[1;{code}m{s}\033[0m"
 
 
-def fetch_one(user, page_size):
+def fetch_one(user, page_size, allow_refresh=True):
     """Jedan zahtev za jedan nalog. Vraca dict sa 'status' i detaljima."""
     q = urllib.parse.urlencode({"ID_USER": user, "pageNumber": PAGE_NUMBER, "pageSize": page_size})
     url = f"{BASE_URL}?{q}"
     raw = http = None
     for attempt in range(NET_RETRIES + 1):
-        req = urllib.request.Request(url, headers=HEADERS, method="GET")
+        headers = {k: v for k, v in HEADERS.items()}
+        if COOKIE_JAR:
+            headers["Cookie"] = cookie_header()
+        req = urllib.request.Request(url, headers=headers, method="GET")
         try:
             with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
                 raw = r.read().decode("utf-8", "replace")
                 http = getattr(r, "status", None) or r.getcode()
+                update_from_set_cookie(r)          # server mozda produzava token
             break
         except urllib.error.HTTPError as e:
             http = e.code
             if http in (401, 403):
+                # token istekao -> probaj obnovu pa ponovi taj nalog jednom
+                if allow_refresh and REFRESH_URL and try_refresh():
+                    res = fetch_one(user, page_size, allow_refresh=False)
+                    res["refreshed"] = True
+                    return res
                 return dict(status=S_AUTH, http=http, note="istekao ili nevažeći token / nema pristupa", url=url)
             if http == 404:
                 return dict(status=S_PATH, http=http, note="loša putanja ili URL (404)", url=url)
@@ -218,6 +315,8 @@ def main():
                 else:
                     msg = f"⚠ NEMA KARATA — totalOrders {total}"
                 extra = f" · HTTP {res['http']} · status {sif}({kod})"
+                if res.get("refreshed"):
+                    extra += " · token obnovljen"
                 if res["status"] in (S_ALL, S_PART):          # EMPTY se ne snima
                     if SAVE_MODE == "per_user":
                         extra += " · " + save_per_user(user, res["raw"])
