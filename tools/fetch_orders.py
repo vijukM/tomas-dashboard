@@ -47,7 +47,15 @@ USERS = [int(x) for x in _env("SRBVOZ_USERS", "").replace(" ", "").split(",") if
 OUT_DIR     = _env("SRBVOZ_OUT", "samples")        # gde se snimaju fajlovi
 SAVE_MODE   = _env("SRBVOZ_SAVE", "per_user")      # "per_user" (orders_<id>.json) | "single"
 SINGLE_FILE = "orders_all.json"                    # samo za SAVE_MODE="single"
-TOKEN       = _env("SRBVOZ_TOKEN", "")             # ako API trazi: Authorization: Bearer <TOKEN>
+# Token ide u zaglavlje AUTH_HEADER (API ga trazi kao "auth_token", bez "Bearer").
+# Najbolje: upisi token u fajl auth_token.txt (vec je u .gitignore, ne ide u repo).
+# Mozes i da ga nalepis direktno u TOKEN ispod, ali onda pazi da ga ne komitujes.
+AUTH_HEADER = "auth_token"
+TOKEN_FILE  = "auth_token.txt"
+TOKEN       = _env("SRBVOZ_TOKEN", "")             # ili nalepi token ovde: TOKEN = "ey..."
+if not TOKEN and os.path.exists(TOKEN_FILE):
+    with open(TOKEN_FILE, encoding="utf-8") as _f:
+        TOKEN = _f.read().strip()
 PAUSE       = float(_env("SRBVOZ_PAUSE", "0.3"))   # pauza (sekunde) izmedju zahteva
 PAGE_NUMBER = 1                                     # uvek prva strana
 TIMEOUT     = 30                                    # timeout jednog zahteva (s)
@@ -70,7 +78,10 @@ HEADERS = {
     # raspakujemo odgovor. Ako ga dodas, moras sam da dekompresujes telo.
 }
 if TOKEN:
-    HEADERS["Authorization"] = "Bearer " + TOKEN
+    HEADERS[AUTH_HEADER] = TOKEN       # npr. auth_token: <token>
+else:
+    print("UPOZORENJE: token nije postavljen (auth_token.txt / TOKEN / SRBVOZ_TOKEN). "
+          "Ako API trazi prijavu, dobices TOKEN(10).", file=sys.stderr)
 
 # nas status: (sifra, kod, boja)   boja: g=zeleno, y=zuto, r=crveno
 S_ALL   = ("OK_SVE",            0, "g")   # uzete sve karte naloga
