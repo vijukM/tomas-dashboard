@@ -57,7 +57,7 @@ function station(id) {
 // ---------- tabela: klik na zaglavlje sortira, strane po PAGE redova
 // cols: { key, label, value(red) za sortiranje, html(red), num, desc, cls }; kolona bez value se ne sortira
 function makeTable(box, cols, { sort, desc = false, detail, empty, rowClass = () => "" }) {
-  let rows = [], page = 1;
+  let rows = [], shown = [], page = 1;
   function draw() {
     const col = cols.find(c => c.key === sort);
     const sorted = [...rows].sort((a, b) => (desc ? -1 : 1) * compare(col.value(a), col.value(b)));
@@ -68,9 +68,9 @@ function makeTable(box, cols, { sort, desc = false, detail, empty, rowClass = ()
       cols.map(c => c.value
         ? `<th ${cls(c)} aria-sort="${c.key !== sort ? "none" : desc ? "descending" : "ascending"}"><button type="button" data-sort="${c.key}">${c.label}</button></th>`
         : `<th ${cls(c)}><span>${c.label}</span></th>`).join("") + "</tr></thead><tbody>" +
-      sorted.slice((page - 1) * PAGE, page * PAGE).map(r =>
+      (shown = sorted.slice((page - 1) * PAGE, page * PAGE)).map((r, i) =>
         `<tr class="${rowClass(r)}">${cols.map(c => `<td ${cls(c)}>${c.html(r)}</td>`).join("")}</tr>` +
-        (detail ? `<tr class="detail" hidden><td colspan="${cols.length}">${detail(r)}</td></tr>` : "")).join("") +
+        (detail ? `<tr class="detail" data-row="${i}" hidden><td colspan="${cols.length}"></td></tr>` : "")).join("") +
       "</tbody></table></div>" + (pages > 1 ? `<div class="pager"><button type="button" class="btn" data-step="-1" ${page === 1 ? "disabled" : ""}>Prethodna</button>
         <span>${page} / ${pages}</span><button type="button" class="btn" data-step="1" ${page === pages ? "disabled" : ""}>Sledeća</button></div>` : "");
   }
@@ -91,9 +91,10 @@ function makeTable(box, cols, { sort, desc = false, detail, empty, rowClass = ()
       box.scrollIntoView();
     } else if (b.dataset.detail !== undefined) {
       const row = b.closest("tr").nextElementSibling;
+      if (!row.cells[0].innerHTML) row.cells[0].innerHTML = detail(shown[row.dataset.row]);   // tek kad zatreba, zbog mape
       row.hidden = !row.hidden;
       b.setAttribute("aria-expanded", String(!row.hidden));
-      b.textContent = row.hidden ? "Detalji" : "Sakrij";
+      b.textContent = row.hidden ? b.dataset.detail : "Sakrij";
     }
   });
   return list => { rows = list; page = 1; draw(); };
@@ -185,13 +186,31 @@ function showAccounts() {
 }
 
 // ---------- detalji jedne karte
-function stopsHtml(o, leg) {
-  const route = routes.get(leg.route_id);
-  if (!route) return "";
-  const [from, to] = leg.leg_no === 2 ? [o.to_station, o.from_station] : [o.from_station, o.to_station];
+function cutStops(route, from, to) {
   const a = route.stops.findIndex(s => s.station === from), b = route.stops.findIndex(s => s.station === to);
-  if (a < 0 || b < a) return "";
-  const stops = route.stops.slice(a, b + 1);
+  return a < 0 || b < a ? [] : route.stops.slice(a, b + 1);
+}
+function legStops(o, leg) {
+  const route = routes.get(leg.route_id);
+  return !route ? [] : leg.leg_no === 2 ? cutStops(route, o.to_station, o.from_station) : cutStops(route, o.from_station, o.to_station);
+}
+// Stanice redom za mapu. Pretplatna nema voz, pa se uzima najduza poznata trasa izmedju te dve stanice (u bilo kom smeru).
+function relationPath(o) {
+  const own = o.legs.length ? legStops(o, o.legs[0]) : [];
+  if (own.length) return { ids: own.map(s => s.station), source: "own" };
+  let best = [];
+  for (const r of D.routes) {
+    for (const back of [false, true]) {
+      const ids = (back ? cutStops(r, o.to_station, o.from_station) : cutStops(r, o.from_station, o.to_station)).map(s => s.station);
+      if (ids.length > best.length) best = back ? ids.reverse() : ids;
+    }
+  }
+  return best.length ? { ids: best, source: "known" } : { ids: [o.from_station, o.to_station], source: "none" };
+}
+
+function stopsHtml(o, leg) {
+  const stops = legStops(o, leg);
+  if (!stops.length) return "";
   return `<table class="stops"><tr><th>Stanica${o.legs.length > 1 ? (leg.leg_no === 2 ? " (povratak)" : " (odlazak)") : ""}</th><th>Dolazak</th><th>Polazak</th></tr>` +
     stops.map((s, i) => `<tr><td>${esc(station(s.station))}</td><td>${i ? esc(s.arr) : ""}</td>
       <td>${i < stops.length - 1 ? esc(s.dep) : ""}</td></tr>`).join("") + "</table>";
@@ -217,10 +236,10 @@ function ticketDetail(t) {
   const birth = [...new Set(t.mine.map(x => x.birth_date).filter(Boolean))];
   if (birth.length) facts.push(["Datum rođenja na karti", birth.map(date).join(", ")]);
   const others = [...new Set(o.passengers.map(x => x.profile_id))].filter(id => id !== t.profile).map(id => profiles.get(id));
-  return `<div class="detail-grid"><dl>${facts.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}
+  return `<div class="detail-grid"><div><dl>${facts.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}
     ${others.length ? `<dt>Ostali putnici</dt><dd>${others.map(nameLink).join(", ")}</dd>` : ""}
     ${o.passengers.length > 1 ? `<dt>Cela karta</dt><dd>${rsd(o.total)}</dd>` : ""}</dl>
-    <div>${o.legs.map(l => stopsHtml(o, l)).join("")}</div></div>`;
+    ${o.legs.map(l => stopsHtml(o, l)).join("")}</div>${relationMap(o)}</div>`;
 }
 
 const trainText = o => o.legs.map(l => [trains.get(l.train_id)?.type, l.train_number].filter(Boolean).join(" ")).join(" / ");
@@ -242,7 +261,7 @@ const TICKET_COLS = [
   { key: "time", label: "Vreme", cls: "nowrap", value: t => timeText(t.order), html: t => esc(timeText(t.order) || "–") },
   { key: "price", label: "Cena", num: true, desc: true, value: t => t.price, html: t => rsd(t.price) },
   { key: "marks", label: "Oznake", html: t => marks(t.order) },
-  { key: "more", label: "", html: () => `<button type="button" class="btn" data-detail aria-expanded="false">Detalji</button>` },
+  { key: "more", label: "", html: () => `<button type="button" class="btn" data-detail="Detalji" aria-expanded="false">Detalji</button>` },
 ];
 
 const RELATION_COLS = [
@@ -253,7 +272,8 @@ const RELATION_COLS = [
   { key: "first", label: "Prvi datum", cls: "nowrap", desc: true, value: g => g.first, html: g => date(g.first) },
   { key: "last", label: "Poslednji datum", cls: "nowrap", desc: true, value: g => g.last, html: g => date(g.last) },
   { key: "total", label: "Plaćeno", num: true, desc: true, value: g => g.total, html: g => rsd(g.total) },
-  { key: "more", label: "", html: g => `<button type="button" class="btn" data-from="${g.from}" data-to="${g.to}" data-kind="${g.kind}">Prikaži karte</button>` },
+  { key: "more", label: "", cls: "nowrap", html: g => `<button type="button" class="btn" data-detail="Mapa" aria-expanded="false">Mapa</button>
+    <button type="button" class="btn" data-from="${g.from}" data-to="${g.to}" data-kind="${g.kind}">Prikaži karte</button>` },
 ];
 
 function groupRelations(tickets) {
@@ -261,7 +281,7 @@ function groupRelations(tickets) {
   for (const { order: o, price } of tickets) {
     if (o.status !== 1) continue;
     const key = `${o.from_station}-${o.to_station}-${o.kind}`;
-    const g = groups.get(key) || { from: o.from_station, to: o.to_station, kind: o.kind, count: 0, total: 0, first: o.valid_from, last: o.valid_to };
+    const g = groups.get(key) || { from: o.from_station, to: o.to_station, kind: o.kind, order: o, count: 0, total: 0, first: o.valid_from, last: o.valid_to };
     g.count++;
     g.total += price;
     if (o.valid_from < g.first) g.first = o.valid_from;
@@ -269,6 +289,12 @@ function groupRelations(tickets) {
     groups.set(key, g);
   }
   return [...groups.values()];
+}
+
+function relationDetail(g) {
+  const { ids } = relationPath(g.order);
+  return `<div class="detail-grid"><div><strong>${esc(station(g.from))} – ${esc(station(g.to))}</strong>
+    ${ids.length > 2 ? `<p>Usputne stanice (${ids.length - 2}): ${esc(ids.slice(1, -1).map(station).join(", "))}</p>` : ""}</div>${relationMap(g.order)}</div>`;
 }
 
 // ---------- detalji putnika
@@ -315,7 +341,7 @@ function showProfile(id) {
 
   const $ = s => app.querySelector(s), form = $("form");
   const showTickets = makeTable($("#tickets"), TICKET_COLS, { sort: "date", desc: true, detail: ticketDetail, rowClass: t => "row-" + t.order.kind, empty: "Nema karata za ove filtere." });
-  const showRelations = makeTable($("#relations"), RELATION_COLS, { sort: "count", desc: true, rowClass: g => "row-" + g.kind, empty: "Nema plaćenih karata za ove filtere." });
+  const showRelations = makeTable($("#relations"), RELATION_COLS, { sort: "count", desc: true, detail: relationDetail, rowClass: g => "row-" + g.kind, empty: "Nema plaćenih karata za ove filtere." });
   let tab = "tickets";
   const draw = () => {
     const f = readForm(form);

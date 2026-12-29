@@ -141,6 +141,51 @@ function makeMap(box, onPick) {
   };
 }
 
+// ---------- mala mapa jedne relacije, priblizena na nju: krajnje stanice velike, usputne male, spojene pravim linijama
+let bordersPath = "";
+function relationMap(o) {
+  const { ids, source } = relationPath(o), W = innerWidth < 700 ? 330 : 480, H = W * .75, PAD = 48;   // na telefonu manja, da slova ostanu citljiva
+  const all = ids.map(id => stations.get(id)), ends = [all[0], all[all.length - 1]];
+  const lost = ends.filter(s => !located(s));
+  if (lost.length) return `<p class="muted">Nema mape, jer nemamo koordinate za: ${esc(lost.map(s => station(s.id)).join(", "))}.</p>`;
+  const list = all.filter(located), raw = list.map(s => project(s.lon, s.lat));
+  const range = i => [Math.min(...raw.map(p => p[i])), Math.max(...raw.map(p => p[i]))];
+  const [x0, x1] = range(0), [y0, y1] = range(1);
+  const k = Math.min((W - 2 * PAD) / Math.max(x1 - x0, 5), (H - 2 * PAD) / Math.max(y1 - y0, 5));   // 5 jedinica = oko 5,5 km
+  const tx = W / 2 - k * (x0 + x1) / 2, ty = H / 2 - k * (y0 + y1) / 2;
+  const points = raw.map(([x, y]) => [x * k + tx, y * k + ty]);
+  const last = list.length - 1, isEnd = i => i === 0 || i === last;
+
+  // nazivi: krajnje stanice uvek, usputne samo gde ima mesta; ne idu preko tacaka ni linije
+  const around = ([x, y], r) => [x - r, y - r, x + r, y + r];
+  const taken = points.map((p, i) => around(p, isEnd(i) ? 10 : 4));
+  points.slice(1).forEach(([x, y], i) => {
+    const [px, py] = points[i], n = Math.ceil(Math.hypot(x - px, y - py) / 5);
+    for (let j = 1; j < n; j++) taken.push(around([px + (x - px) * j / n, py + (y - py) * j / n], 2));
+  });
+  const labels = [0, last, ...list.keys()].filter((i, n) => n < 2 || !isEnd(i)).map(i => {
+    const [x, y] = points[i], end = isEnd(i), name = station(list[i].id), size = end ? 16 : 11;
+    const w = name.length * size * .58 + 4, gap = end ? 13 : 6, h = size * 1.2;
+    const spots = [[x + gap, y - h / 2], [x - gap - w, y - h / 2], [x - w / 2, y - gap - h], [x - w / 2, y + gap],
+      [x + gap * .7, y - gap * .7 - h], [x + gap * .7, y + gap * .7], [x - gap * .7 - w, y - gap * .7 - h], [x - gap * .7 - w, y + gap * .7]].map(([a, b]) => [a, b, a + w, b + h]);
+    const inside = r => r[0] > 2 && r[2] < W - 2 && r[1] > 2 && r[3] < H - 2;
+    const free = r => inside(r) && !taken.some(t => r[0] < t[2] && r[2] > t[0] && r[1] < t[3] && r[3] > t[1]);
+    const r = spots.find(free) || (end && (spots.find(inside) || spots[0]));
+    if (!r) return "";
+    taken.push(r);
+    return `<text class="${end ? "end" : ""}" x="${(r[0] + 2).toFixed(1)}" y="${(r[1] + size * .95).toFixed(1)}" font-size="${size}">${esc(name)}</text>`;
+  });
+  const dot = i => `<circle class="${isEnd(i) ? "end" : "stop"}" cx="${points[i][0].toFixed(1)}" cy="${points[i][1].toFixed(1)}" r="${isEnd(i) ? 9 : 3.5}"><title>${esc(station(list[i].id))}</title></circle>`;
+  bordersPath ||= Object.values(window.BORDERS).flat().map(r => "M" + r.map(p => project(...p).map(v => v.toFixed(2)).join(" ")).join("L") + "Z").join("");
+  const note = { own: "", known: "Pretplatna karta nema svoj voz, pa su usputne stanice sa poznate trase između ove dve stanice. ",
+    none: "Trasa nije poznata, pa su spojene samo krajnje stanice. " }[source];
+  return `<figure class="relation ${o.kind}-map"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(`Mapa relacije ${station(ends[0].id)} – ${station(ends[1].id)}`)}">
+      <path class="border" d="${bordersPath}" transform="translate(${tx} ${ty}) scale(${k})"/>
+      <polyline class="${source === "none" ? "guess" : ""}" points="${points.map(p => p.map(v => v.toFixed(1)).join(",")).join(" ")}"/>
+      ${list.map((_, i) => isEnd(i) ? "" : dot(i)).join("")}${dot(0)}${dot(last)}${labels.join("")}</svg>
+    <figcaption class="muted">${note}Linija spaja stanice pravo i ne prati prugu.</figcaption></figure>`;
+}
+
 // ---------- stanice
 function pickedHtml(g) {
   if (!g) return `<p class="muted">Klikni na tačku za podatke o stanici. Točkić ili dva prsta zumiraju, prevlačenje pomera mapu.</p>`;

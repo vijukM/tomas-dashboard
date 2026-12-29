@@ -33,10 +33,10 @@ PICK = {12021: 786745, 21101: 784285}      # rucno izabran GeoNames id: Pridvori
 # U GeoNames postoji samo istoimeno mesto na drugom kraju zemlje (provereno prema susednim stanicama)
 WRONG = {12019, 12116, 14303, 14405, 15103, 15118, 15201, 15722}
 
-# Uneo vlasnik. Nisu prihvacene, jer su daleko od stanica sa susednim siframa:
-#   12019 Plandiste (sifra je kod Zvecana; poslato banatsko, pa 43.0297, 20.9069 = 7 km istocno od Ibarske pruge)
-#   15118 Raca (sifra je kod Pozege; poslata Kosanicka, pa 43.9406, 19.5311 = Tara, 20 km od najblize stanice)
+# Uneo vlasnik. Dve su upisane samo privremeno, da nijedna ne ostane prazna, jer nisu uz svoju prugu:
+#   12019 Plandiste (7 km istocno od Ibarske pruge), 15118 Raca (Tara, a sifra je kod Pozege)
 MANUAL = {
+    12019: (43.02973, 20.90688), 15118: (43.94056, 19.53114),
     12116: (43.50125, 20.63066), 13011: (43.85502, 20.10505), 13209: (44.00474, 20.90731), 13602: (44.64522, 20.95266), 14022: (43.89422, 22.29061),
     14303: (44.03362, 22.21364), 14405: (44.18753, 22.01571), 14412: (44.21542, 22.02061), 14413: (44.10129, 22.07975),
     15201: (44.65643, 20.47289), 24405: (46.02563, 19.46754),

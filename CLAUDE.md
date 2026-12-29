@@ -101,6 +101,8 @@ python -m pytest -q
      trasom (stanice između polaska i dolaska iz `routes.json`), pretplatne kao period važenja.
    - Sažetak relacija profila (svaka relacija jednom, broj karata, period, iznos).
    - Filteri: period, stanica od/do, tip karte, povlastica.
+   - Uz svaku kartu („Detalji") i relaciju („Mapa") stoji mala mapa: `relationMap` u stations.js.
+     Pretplatna nema voz, pa se usputne stanice uzimaju sa najduže poznate trase između te dve stanice.
    - Izgled: čist, čitljiv, radi na telefonu, svetla i tamna tema.
    - Tehnologija: **odlučeno** — čist HTML/CSS/JS, bez instalacije, build-a i servera.
    - Prva verzija je urađena (`index.html`).

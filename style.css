@@ -86,11 +86,11 @@ h1 { font-size: 1.6rem; margin: 12px 0 4px; overflow-wrap: anywhere; }
 .segment input[value=single]:checked + span { color: var(--single); background: var(--single-bg); }
 .segment input[value=pass]:checked + span { color: var(--pass); background: var(--pass-bg); }
 .pager { display: flex; align-items: center; gap: 12px; margin: 12px 0; }
-.detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px 32px; }
+.detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px 32px; align-items: start; }
 .detail dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 14px; margin: 0; }
 .detail dt { color: var(--muted); }
 .detail dd { margin: 0; overflow-wrap: anywhere; }
-.stops { width: 100%; border-collapse: collapse; }
+.stops { margin-top: 14px; width: 100%; border-collapse: collapse; }
 .stops th, .stops td { text-align: left; padding: 3px 8px 3px 0; border-bottom: 1px solid var(--line); }
 
 /* dodavanje karata */
@@ -118,6 +118,18 @@ h1 { font-size: 1.6rem; margin: 12px 0 4px; overflow-wrap: anywhere; }
 .map text { fill: var(--text); stroke: var(--card); stroke-width: .25em; paint-order: stroke; pointer-events: none; }
 .map .zoom { position: absolute; right: 10px; top: 10px; display: flex; flex-direction: column; gap: 6px; }
 .map .zoom .btn { min-width: 40px; min-height: 40px; font-size: 1.05rem; }
+/* mapa jedne relacije */
+.relation { margin: 0; --route: var(--single-bg); }
+.pass-map { --route: var(--pass-bg); }
+.relation svg { display: block; width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; }
+.relation .border { fill: var(--card); stroke: var(--muted); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.relation polyline { fill: none; stroke: var(--route); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.relation .guess { stroke-dasharray: 7 6; }
+.relation .stop { fill: var(--card); stroke: var(--route); stroke-width: 1.5; }
+.relation .end { fill: var(--route); stroke: var(--card); stroke-width: 3; }
+.relation text { fill: var(--muted); stroke: var(--card); stroke-width: 3; paint-order: stroke; pointer-events: none; }
+.relation text.end { fill: var(--text); font-weight: 700; }
+.relation figcaption { margin-top: 6px; }
 .legend { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 10px 0; font-size: .9rem; }
 .legend svg { width: 14px; height: 14px; vertical-align: -2px; margin-right: 5px; }
 #picked { min-height: 4.5em; margin: 10px 0; }
