@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-29T10:46:11.919866+00:00",
+  "money": "RSD, ceo broj",
+  "profile_rule": "legitimacija, inace tacno ime (po nalogu)",
+  "enums": {
+    "status": {
+      "1": "placeno",
+      "9": "nije placeno (neuspeo/otkazan pokusaj) — tumacenje"
+    },
+    "class": {
+      "1": "prvi razred",
+      "2": "drugi razred"
+    },
+    "kind": {
+      "single": "pojedinacna",
+      "pass": "pretplatna"
+    },
+    "leg_no": {
+      "1": "odlazak",
+      "2": "povratak"
+    }
+  },
+  "counts": {
+    "accounts": 3,
+    "profiles": 10,
+    "stations": 428,
+    "trains": 25,
+    "routes": 26,
+    "relations": 20,
+    "discounts": 6,
+    "orders": 66
+  }
+}

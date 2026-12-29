@@ -1,0 +1,43 @@
+import json, pathlib, sys
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+from srbvoz_parser import parse_response
+from build_dataset import build
+
+S = ROOT / "samples"
+ORDERS = sorted(S.glob("orders_*.json"))
+
+
+def test_all_orders_parse_and_totals_match():
+    for f in ORDERS:
+        r = parse_response(f.read_bytes())
+        assert not [e for e in r.errors if e["index"] is not None], r.errors
+        for o in r.orders:
+            assert sum(pr.total for p in o.passengers for pr in p.prices) == o.total, o.order_id
+
+
+def test_build(tmp_path):
+    build(tmp_path, S / "stations.json", S / "povlastice.xml", ORDERS)
+    meta = json.loads((tmp_path / "meta.json").read_text(encoding="utf-8"))
+    assert meta["counts"]["accounts"] == 3
+    assert meta["counts"]["profiles"] == 10
+    profiles = json.loads((tmp_path / "profiles.json").read_text(encoding="utf-8"))
+    names = {p["name"] for p in profiles}
+    assert {"Sofia Kondrateva", "Sofia Kindrateva"} <= names     # tacno ime = poseban profil
+    marija = [p for p in profiles if p["name"] == "Marija Škljarska"]
+    assert len(marija) == 1 and len(marija[0]["birth_dates"]) == 7
+    stations = json.loads((tmp_path / "stations.json").read_text(encoding="utf-8"))
+    assert any(s["id"] == 16003 and not s["in_catalog"] for s in stations)
+
+
+def test_every_reference_resolves(tmp_path):
+    build(tmp_path, S / "stations.json", S / "povlastice.xml", ORDERS)
+    load = lambda n: {x.get("id", x.get("code")): x for x in json.loads((tmp_path / n).read_text(encoding="utf-8"))}
+    st, tr, ro, di = load("stations.json"), load("trains.json"), load("routes.json"), load("discounts.json")
+    for f in (tmp_path / "accounts").glob("3*.json"):
+        for o in json.loads(f.read_text(encoding="utf-8"))["orders"]:
+            assert o["from_station"] in st and o["to_station"] in st
+            for l in o["legs"]:
+                assert l["train_id"] in tr and l["route_id"] in ro
+            for p in o["passengers"]:
+                assert p["discount_code"] in di

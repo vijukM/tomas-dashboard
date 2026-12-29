@@ -1,0 +1,2564 @@
+[
+    {
+        "sifra": 13001,
+        "naziv": "Adrani",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12509,
+        "naziv": "Adrovac",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 24403,
+        "naziv": "Aleksa Santic",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12510,
+        "naziv": "Aleksinac",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 21004,
+        "naziv": "Alibunar",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 23404,
+        "naziv": "Backa Topola",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 24005,
+        "naziv": "Backi Maglic",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 23702,
+        "naziv": "Backi Vinogradi",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13203,
+        "naziv": "Badnjevac",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13303,
+        "naziv": "Bagrdan",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 24404,
+        "naziv": "Bajmok",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13012,
+        "naziv": "Baluga",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 22508,
+        "naziv": "Ban.milosevo Polje",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 21005,
+        "naziv": "Banatski Karlovac",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 22509,
+        "naziv": "Banatsko Milosevo",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 21002,
+        "naziv": "Banatsko Novo Selo",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12006,
+        "naziv": "Banjska",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 106231080,
+        "naziv": "BAR",
+        "sort_order": 100,
+        "medjunarodna": 1
+    },
+    {
+        "sifra": 15204,
+        "naziv": "Barajevo Centar",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 16204,
+        "naziv": "Batajnica",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13201,
+        "naziv": "Batocina",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 15201,
+        "naziv": "Bela Reka",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12302,
+        "naziv": "Belotince",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 16052,
+        "naziv": "Beograd Centar-PROKOP",
+        "sort_order": 1,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 16802,
+        "naziv": "Beska",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 106231302,
+        "naziv": "BIJELO_POLJE",
+        "sort_order": 100,
+        "medjunarodna": 1
+    },
+    {
+        "sifra": 23807,
+        "naziv": "Bikovo",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 15710,
+        "naziv": "Bistrica Na Limu",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 22601,
+        "naziv": "Bocar",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 23803,
+        "naziv": "Bogaras",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 25470,
+        "naziv": "Bogojevo",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 25403,
+        "naziv": "Bogojevo Selo",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12103,
+        "naziv": "Bogutovacka Banja",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 14350,
+        "naziv": "Bor",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 14305,
+        "naziv": "Bor Teretna",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13011,
+        "naziv": "Boracko",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 14304,
+        "naziv": "Borska Slatina",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12502,
+        "naziv": "Braljina",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 15703,
+        "naziv": "Branesci",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 16314,
+        "naziv": "Brasina",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 11004,
+        "naziv": "Brestovac",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 14413,
+        "naziv": "Brezonik",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 15714,
+        "naziv": "Brodarevo",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 14106,
+        "naziv": "Brusnik",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12109,
+        "naziv": "Brvenik",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13301,
+        "naziv": "Brzan",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 115501024,
+        "naziv": "BUDAPEST-KELENFOLD",
+        "sort_order": 100,
+        "medjunarodna": 1
+    },
+    {
+        "sifra": 115510017,
+        "naziv": "BUDAPEST-KELETI PU.",
+        "sort_order": 2,
+        "medjunarodna": 1
+    },
+    {
+        "sifra": 16601,
+        "naziv": "Budjanovci",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 25503,
+        "naziv": "Bukovacki Salasi",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13305,
+        "naziv": "Bukovce",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13060,
+        "naziv": "Cacak",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12304,
+        "naziv": "Capljinac",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 14405,
+        "naziv": "Cerovo",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12517,
+        "naziv": "Cerovo-razanj",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13313,
+        "naziv": "Cicevac",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12218,
+        "naziv": "Citluk",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 22605,
+        "naziv": "Coka",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 14102,
+        "naziv": "Cokonjar",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 24207,
+        "naziv": "Conoplja",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 22004,
+        "naziv": "Crepaja",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 14108,
+        "naziv": "Crnomasnica",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12550,
+        "naziv": "Crveni Krst",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 24203,
+        "naziv": "Crvenka",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13351,
+        "naziv": "Cuprija",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 14410,
+        "naziv": "Debeli Lug",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 22005,
+        "naziv": "Debeljaca",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12203,
+        "naziv": "Dedina",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 15213,
+        "naziv": "Divci",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12504,
+        "naziv": "Djunis",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 23804,
+        "naziv": "Doline",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 11001,
+        "naziv": "Doljevac",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 16315,
+        "naziv": "Donja Borina",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12117,
+        "naziv": "Donje Jerinje",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 14015,
+        "naziv": "Donje Zunice",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12506,
+        "naziv": "Donji Ljubes",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13009,
+        "naziv": "Dragacevo",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13211,
+        "naziv": "Dragobraca",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12002,
+        "naziv": "Dren",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13312,
+        "naziv": "Drenovac",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 15104,
+        "naziv": "Drenovacki Kik",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 16302,
+        "naziv": "Dublje Macvansko",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 15718,
+        "naziv": "Dzurovo",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 22503,
+        "naziv": "Elemir",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 24003,
+        "naziv": "Futog",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 23806,
+        "naziv": "Gabric",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 24001,
+        "naziv": "Gajdobra",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13307,
+        "naziv": "Gilje",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13705,
+        "naziv": "Glibovac",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 15113,
+        "naziv": "Glumac",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13602,
+        "naziv": "Godomin",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 16505,
+        "naziv": "Golubinci",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 106231002,
+        "naziv": "GOLUBOVCI",
+        "sort_order": 100,
+        "medjunarodna": 1
+    },
+    {
+        "sifra": 13004,
+        "naziv": "Goricani",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 16313,
+        "naziv": "Gornja Koviljaca",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 14408,
+        "naziv": "Gornjane",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 14014,
+        "naziv": "Gornje Zunice",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 23802,
+        "naziv": "Gornji Breg",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12519,
+        "naziv": "Gornji Ljubes",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12219,
+        "naziv": "Grad Stalac",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13202,
+        "naziv": "Gradac",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 14005,
+        "naziv": "Gramada",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12513,
+        "naziv": "Grejac",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 14021,
+        "naziv": "Grljan",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13210,
+        "naziv": "Grosnica",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13214,
+        "naziv": "Gruza",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13215,
+        "naziv": "Guberevac",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13015,
+        "naziv": "Gugalj",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 115501289,
+        "naziv": "GYOR",
+        "sort_order": 100,
+        "medjunarodna": 1
+    },
+    {
+        "sifra": 14006,
+        "naziv": "Hadzicevo",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 23703,
+        "naziv": "Hajdukovo",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 115501362,
+        "naziv": "HEGYESHALOM",
+        "sort_order": 100,
+        "medjunarodna": 1
+    },
+    {
+        "sifra": 23701,
+        "naziv": "Horgos",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12005,
+        "naziv": "Ibarska Slatina",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 16801,
+        "naziv": "Indjija",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 15215,
+        "naziv": "Iverak",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 15706,
+        "naziv": "Jablanica",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 16308,
+        "naziv": "Jadarska Straza",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13350,
+        "naziv": "Jagodina",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 14004,
+        "naziv": "Jasenovik",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 14403,
+        "naziv": "Jasikovo",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13013,
+        "naziv": "Jelen Do",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12114,
+        "naziv": "Jerina",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12107,
+        "naziv": "Josanicka Banja",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13308,
+        "naziv": "Jovac",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13207,
+        "naziv": "Jovanovac",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 22003,
+        "naziv": "Kacarevo",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 15107,
+        "naziv": "Kalenici",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 16053,
+        "naziv": "Karadjordjev Park",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 25402,
+        "naziv": "Karavukovo",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 16805,
+        "naziv": "Karlovacki Vinograd",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12112,
+        "naziv": "Kaznovici",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 115516352,
+        "naziv": "KELEBIA",
+        "sort_order": 100,
+        "medjunarodna": 1
+    },
+    {
+        "sifra": 22850,
+        "naziv": "Kikinda",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 23302,
+        "naziv": "Kisac",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 115516261,
+        "naziv": "KISKOEROES\r\n\r\n",
+        "sort_order": 100,
+        "medjunarodna": 1
+    },
+    {
+        "sifra": 115516311,
+        "naziv": "KISKUNHALAS",
+        "sort_order": 100,
+        "medjunarodna": 1
+    },
+    {
+        "sifra": 16604,
+        "naziv": "Klenak",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 24206,
+        "naziv": "Kljajicevo",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13213,
+        "naziv": "Knic",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 14013,
+        "naziv": "Knjazevac",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 14113,
+        "naziv": "Kobisnica",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 11002,
+        "naziv": "Kocane",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 106231307,
+        "naziv": "KOLASIN",
+        "sort_order": 100,
+        "medjunarodna": 1
+    },
+    {
+        "sifra": 12507,
+        "naziv": "Korman",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12022,
+        "naziv": "Kos Mitrovica Sever",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12205,
+        "naziv": "Kosevi",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 15106,
+        "naziv": "Kosjeric",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13701,
+        "naziv": "Kovacevac",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 22006,
+        "naziv": "Kovacica",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 16312,
+        "naziv": "Koviljaca",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13250,
+        "naziv": "Kragujevac",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 16507,
+        "naziv": "Kraljevci",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13251,
+        "naziv": "Kraljevo",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 14409,
+        "naziv": "Kriveljski Most",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 14406,
+        "naziv": "Kriveljski Potok",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13506,
+        "naziv": "Krnjevo-trnovce",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12204,
+        "naziv": "Krusevac",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13014,
+        "naziv": "Kukici",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 16513,
+        "naziv": "Kukujevci-erdevik",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 24202,
+        "naziv": "Kula",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 22505,
+        "naziv": "Kumane",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13703,
+        "naziv": "Kusadak",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 15260,
+        "naziv": "Lajkovac",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13304,
+        "naziv": "Laniste",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13450,
+        "naziv": "Lapovo",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13406,
+        "naziv": "Lapovo Ranzirna",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13405,
+        "naziv": "Lapovo Varos",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 15102,
+        "naziv": "Lastra",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 15209,
+        "naziv": "Lazarevac",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12003,
+        "naziv": "Leposavic",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12001,
+        "naziv": "Lesak",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 11050,
+        "naziv": "Leskovac",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 15112,
+        "naziv": "Leskovice",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 14402,
+        "naziv": "Leskovo",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 16307,
+        "naziv": "Lesnica",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 16309,
+        "naziv": "Lipnica",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12212,
+        "naziv": "Lipova",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 11005,
+        "naziv": "Lipovica",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 14551,
+        "naziv": "Ljubicevski Most",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 24407,
+        "naziv": "Ljutovo",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 23307,
+        "naziv": "Lovcenac-Mali Idjos",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 16310,
+        "naziv": "Loznica",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 16311,
+        "naziv": "Loznica Fabrika",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12115,
+        "naziv": "Lozno",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13504,
+        "naziv": "Lozovik-saraorci",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13314,
+        "naziv": "Lucina",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13508,
+        "naziv": "Lugavcina",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 22204,
+        "naziv": "Lukicevo",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12511,
+        "naziv": "Luzane",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 14401,
+        "naziv": "Majdanpek",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 16300,
+        "naziv": "Majur",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13551,
+        "naziv": "Mala Krsna",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13707,
+        "naziv": "Mala Plana",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 23405,
+        "naziv": "Mali Idjos Novi",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 14018,
+        "naziv": "Mali Izvor",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 14407,
+        "naziv": "Mali Krivelj",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12303,
+        "naziv": "Malosiste",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13404,
+        "naziv": "Markovac",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 16511,
+        "naziv": "Martinci",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12101,
+        "naziv": "Mataruska Banja",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 14001,
+        "naziv": "Matejevac",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12301,
+        "naziv": "Medjurovo",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 22504,
+        "naziv": "Melenci",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12515,
+        "naziv": "Mezgraja",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13205,
+        "naziv": "Milatovac",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13217,
+        "naziv": "Milavcici",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13505,
+        "naziv": "Milosevac",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13302,
+        "naziv": "Milosevo",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 14016,
+        "naziv": "Minicevo",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 15460,
+        "naziv": "Mladenovac",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 15212,
+        "naziv": "Mladjevo",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 106231305,
+        "naziv": "MOJKOVAC",
+        "sort_order": 100,
+        "medjunarodna": 1
+    },
+    {
+        "sifra": 14112,
+        "naziv": "Mokranja",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 115501347,
+        "naziv": "MOSONMAGYAROVAR",
+        "sort_order": 100,
+        "medjunarodna": 1
+    },
+    {
+        "sifra": 13002,
+        "naziv": "Mrsac",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13005,
+        "naziv": "Mršinci",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12201,
+        "naziv": "Mrzenica",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 14114,
+        "naziv": "Negotin",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 16602,
+        "naziv": "Nikinci",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 21006,
+        "naziv": "Nikolinci",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12551,
+        "naziv": "Nis",
+        "sort_order": 5,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 14008,
+        "naziv": "Nisevac",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 16501,
+        "naziv": "Nova Pazova",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 22506,
+        "naziv": "Novi Becej",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 16808,
+        "naziv": "Novi Sad",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 16870,
+        "naziv": "Novi Sad Ranzirna",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 24205,
+        "naziv": "Novi Sivac",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13403,
+        "naziv": "Novo Selo",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12520,
+        "naziv": "Nozrina",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 25003,
+        "naziv": "Odzaci",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 25401,
+        "naziv": "Odzaci Kalvarija",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 22203,
+        "naziv": "Orlovat Stajaliste",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 23805,
+        "naziv": "Orom",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13503,
+        "naziv": "Osipaonica",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13501,
+        "naziv": "Osipaonica Stajali.",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 22604,
+        "naziv": "Ostojicevo",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 15116,
+        "naziv": "Otanj",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 16007,
+        "naziv": "Ovca",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13008,
+        "naziv": "Ovcar Banja",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 22603,
+        "naziv": "Padej",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13706,
+        "naziv": "Palanka",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 23704,
+        "naziv": "Palic",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 14009,
+        "naziv": "Palilula",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 16013,
+        "naziv": "Pancevacki Most",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 22001,
+        "naziv": "Pancevo Gl.stanica",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 16014,
+        "naziv": "Pancevo Streliste",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 21001,
+        "naziv": "Pancevo Varos",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 21101,
+        "naziv": "Pancevo Vojlovica",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 14003,
+        "naziv": "Pantelej",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13310,
+        "naziv": "Paracin",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 25001,
+        "naziv": "Parage",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 11006,
+        "naziv": "Pecenjevce",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 16303,
+        "naziv": "Petlovaca",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 24004,
+        "naziv": "Petrovac-glozan",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 16807,
+        "naziv": "Petrovaradin",
+        "sort_order": 3,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12108,
+        "naziv": "Piskanja",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12019,
+        "naziv": "Plandiste",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 16603,
+        "naziv": "Platicevo",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12208,
+        "naziv": "Pocekovina",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 106231001,
+        "naziv": "PODGORICA",
+        "sort_order": 100,
+        "medjunarodna": 1
+    },
+    {
+        "sifra": 16306,
+        "naziv": "Podrinsko Novo Selo",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12213,
+        "naziv": "Podunavci",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 14011,
+        "naziv": "Podvis",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 15722,
+        "naziv": "Poljica",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12105,
+        "naziv": "Polumir",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 14550,
+        "naziv": "Pozarevac",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 15150,
+        "naziv": "Pozega",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 14115,
+        "naziv": "Prahovo",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 14170,
+        "naziv": "Prahovo Pristaniste",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 15708,
+        "naziv": "Priboj",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 15709,
+        "naziv": "Pribojska Banja",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12021,
+        "naziv": "Pridvorica",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 25502,
+        "naziv": "Prigrevica",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 15711,
+        "naziv": "Prijepolje",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 15712,
+        "naziv": "Prijepolje Teretna",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13007,
+        "naziv": "Prijevor",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 16305,
+        "naziv": "Prnjavor Macvanski",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12102,
+        "naziv": "Progorelica",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 11003,
+        "naziv": "Pukovac",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12116,
+        "naziv": "Pusto Polje",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 16506,
+        "naziv": "Putinci",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13702,
+        "naziv": "Rabrovac",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 15720,
+        "naziv": "Raca",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 15118,
+        "naziv": "Raca",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 16316,
+        "naziv": "Radalj",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13603,
+        "naziv": "Radinac",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 14109,
+        "naziv": "Rajac",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 16103,
+        "naziv": "Rakovica (Beograd)",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 15405,
+        "naziv": "Ralja",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12111,
+        "naziv": "Raska",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 15111,
+        "naziv": "Rasna",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13704,
+        "naziv": "Ratare",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12215,
+        "naziv": "Ratina",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 25002,
+        "naziv": "Ratkovo",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 15105,
+        "naziv": "Razana",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 15501,
+        "naziv": "Resnik (Beograd)",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13204,
+        "naziv": "Resnik Kragujev.",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 14012,
+        "naziv": "Rgoste",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 14302,
+        "naziv": "Rgotina",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 16304,
+        "naziv": "Ribari",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 15705,
+        "naziv": "Ribnica Zlatiborska",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 15402,
+        "naziv": "Ripanj",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 15716,
+        "naziv": "Ristanovica Polje",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 115517673,
+        "naziv": "ROESZKE",
+        "sort_order": 100,
+        "medjunarodna": 1
+    },
+    {
+        "sifra": 14110,
+        "naziv": "Rogljevo",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12113,
+        "naziv": "Rudnica",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 16550,
+        "naziv": "Ruma",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 23301,
+        "naziv": "Rumenka",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12110,
+        "naziv": "Rvati",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 16350,
+        "naziv": "Sabac",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13003,
+        "naziv": "Samaila",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 15103,
+        "naziv": "Samari",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13510,
+        "naziv": "Saraorci Stajaliste",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 24408,
+        "naziv": "Sebesic",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 14017,
+        "naziv": "Selacka Reka",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 23801,
+        "naziv": "Senta",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 15108,
+        "naziv": "Sevojno",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 16516,
+        "naziv": "Sid",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13311,
+        "naziv": "Sikirica-ratari",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13220,
+        "naziv": "Sirca",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 24204,
+        "naziv": "Sivac",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 24405,
+        "naziv": "Skenderovo",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13502,
+        "naziv": "Skobalj",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 15211,
+        "naziv": "Slovac",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13670,
+        "naziv": "Smederevo",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12004,
+        "naziv": "Socanica",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 14103,
+        "naziv": "Sokolovica",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 25550,
+        "naziv": "Sombor",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 25501,
+        "naziv": "Sonta",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 15406,
+        "naziv": "Sopot Kosmajski",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 16509,
+        "naziv": "Sremska Mitrovica",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 16806,
+        "naziv": "Sremski Karlovci",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13352,
+        "naziv": "Stalac",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 15701,
+        "naziv": "Stapari",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 16503,
+        "naziv": "Stara Pazova",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13402,
+        "naziv": "Staro Selo",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12503,
+        "naziv": "Staro Trubarevo",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 23303,
+        "naziv": "Stepanovicevo",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 15207,
+        "naziv": "Stepojevac",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 16301,
+        "naziv": "Stitar",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12207,
+        "naziv": "Stopanja",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 15707,
+        "naziv": "Strpci",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 23450,
+        "naziv": "Subotica",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 23706,
+        "naziv": "Subotica Javna Skl.",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 24409,
+        "naziv": "Subotica Predgrade",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13219,
+        "naziv": "Sumarice",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12514,
+        "naziv": "Supovacki Most",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 15702,
+        "naziv": "Susica",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 14412,
+        "naziv": "Susulajka",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 106231008,
+        "naziv": "SUTOMORE",
+        "sort_order": 100,
+        "medjunarodna": 1
+    },
+    {
+        "sifra": 24401,
+        "naziv": "Svetozar Miletic",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 14007,
+        "naziv": "Svrljig",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 14010,
+        "naziv": "Svrljiski Miljkovac",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 115517228,
+        "naziv": "SZEGED",
+        "sort_order": 100,
+        "medjunarodna": 1
+    },
+    {
+        "sifra": 115517665,
+        "naziv": "Szentmihálytelek",
+        "sort_order": 100,
+        "medjunarodna": 1
+    },
+    {
+        "sifra": 14104,
+        "naziv": "Tabakovac",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 14105,
+        "naziv": "Tabakovacka Reka",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 14107,
+        "naziv": "Tamnic",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 115501131,
+        "naziv": "TATABANYA",
+        "sort_order": 100,
+        "medjunarodna": 1
+    },
+    {
+        "sifra": 24406,
+        "naziv": "Tavankut",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12512,
+        "naziv": "Tesica",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 14022,
+        "naziv": "Timok",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 22202,
+        "naziv": "Tomasevac",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13221,
+        "naziv": "Tomica Brdo",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12216,
+        "naziv": "Tominac",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 16012,
+        "naziv": "Tosin Bunar",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 24402,
+        "naziv": "TPS Novi Sad",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13010,
+        "naziv": "Trbusani",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 15717,
+        "naziv": "Tripkova",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 14101,
+        "naziv": "Trnavac",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12508,
+        "naziv": "Trnjani",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12210,
+        "naziv": "Trstenik",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12516,
+        "naziv": "Trupale",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 15109,
+        "naziv": "Tubici",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 21007,
+        "naziv": "Uljma",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12106,
+        "naziv": "Usce",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 22201,
+        "naziv": "Uzdin",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 15153,
+        "naziv": "Uzice",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 15151,
+        "naziv": "Uzice Teretna",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 15110,
+        "naziv": "Uzici",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12007,
+        "naziv": "Valac",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 15251,
+        "naziv": "Valjevo",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13401,
+        "naziv": "Velika Plana",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13507,
+        "naziv": "Veliko Orasje",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 14111,
+        "naziv": "Veljkovo",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13218,
+        "naziv": "Vitanovac",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13216,
+        "naziv": "Vitkovac",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12505,
+        "naziv": "Vitkovac Stajaliste",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 21003,
+        "naziv": "Vladimirovac",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 21008,
+        "naziv": "Vlajkovac",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 14404,
+        "naziv": "Vlaole",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 14411,
+        "naziv": "Vlaole Selo",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 15407,
+        "naziv": "Vlasko Polje",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 16508,
+        "naziv": "Voganj",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12217,
+        "naziv": "Vranesi",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13604,
+        "naziv": "Vranovo",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 14019,
+        "naziv": "Vratarnica",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 14301,
+        "naziv": "Vrazogrnac",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12214,
+        "naziv": "Vrba",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 23306,
+        "naziv": "Vrbas",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 23305,
+        "naziv": "Vrbas Nova",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 15715,
+        "naziv": "Vrbnica",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 15250,
+        "naziv": "Vreoci",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12211,
+        "naziv": "Vrnjacka Banja",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 21009,
+        "naziv": "Vrsac",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12518,
+        "naziv": "Vrtiste",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 16054,
+        "naziv": "Vukov Spomenik",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 118100100,
+        "naziv": "WIEN HBF",
+        "sort_order": 100,
+        "medjunarodna": 1
+    },
+    {
+        "sifra": 118100202,
+        "naziv": "WIEN MEIDLING",
+        "sort_order": 100,
+        "medjunarodna": 1
+    },
+    {
+        "sifra": 118100101,
+        "naziv": "WIEN WESTBF",
+        "sort_order": 100,
+        "medjunarodna": 1
+    },
+    {
+        "sifra": 13006,
+        "naziv": "Zablace",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 14303,
+        "naziv": "Zagradje",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 14060,
+        "naziv": "Zajecar",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 13209,
+        "naziv": "Zavod",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 23407,
+        "naziv": "Zednik",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 16002,
+        "naziv": "Zemun (Beograd)",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 16001,
+        "naziv": "Zemunsko Polje (Beograd)",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 11007,
+        "naziv": "Zivkovo",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 15114,
+        "naziv": "Zlakusa",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 15704,
+        "naziv": "Zlatibor",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 23304,
+        "naziv": "Zmajevo",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 22550,
+        "naziv": "Zrenjanin",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 22501,
+        "naziv": "Zrenjanin Fabrika",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 12008,
+        "naziv": "Zvecan",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 16317,
+        "naziv": "Zvornik",
+        "sort_order": 50,
+        "medjunarodna": 0
+    },
+    {
+        "sifra": 16319,
+        "naziv": "ZVORNIK NOVI (ŽRS)",
+        "sort_order": 50,
+        "medjunarodna": 0
+    }
+]

@@ -1,0 +1,154 @@
+https://webapi1.srbvoz.rs/eKarta/api/povlastice?smer=1
+
+This XML file does not appear to have any style information associated with it. The document tree is shown below.
+<DataTable xmlns="http://schemas.datacontract.org/2004/07/System.Data">
+<xs:schema xmlns="" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" id="NewDataSet">
+<xs:element name="NewDataSet" msdata:IsDataSet="true" msdata:MainDataTable="dtpovlastice" msdata:UseCurrentLocale="true">
+<xs:complexType>
+<xs:choice minOccurs="0" maxOccurs="unbounded">
+<xs:element name="dtpovlastice">
+<xs:complexType>
+<xs:sequence>
+<xs:element name="ID_POVLASTICE" type="xs:int" minOccurs="0"/>
+<xs:element name="NAZIV" type="xs:string" minOccurs="0"/>
+<xs:element name="RAZRED" type="xs:int" minOccurs="0"/>
+<xs:element name="PROCENAT_RAZ_1" type="xs:int" minOccurs="0"/>
+<xs:element name="PROCENAT_RAZ_2" type="xs:int" minOccurs="0"/>
+<xs:element name="SIFRA_POVLASTICE" type="xs:int" minOccurs="0"/>
+<xs:element name="LEGITIMACIJA" type="xs:int" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+</xs:element>
+</xs:choice>
+</xs:complexType>
+</xs:element>
+</xs:schema>
+<diffgr:diffgram xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:diffgr="urn:schemas-microsoft-com:xml-diffgram-v1">
+<NewDataSet xmlns="">
+<dtpovlastice diffgr:id="dtpovlastice1" msdata:rowOrder="0">
+<ID_POVLASTICE>1</ID_POVLASTICE>
+<NAZIV>REDOVNA CENA</NAZIV>
+<RAZRED>3</RAZRED>
+<PROCENAT_RAZ_1>0</PROCENAT_RAZ_1>
+<PROCENAT_RAZ_2>0</PROCENAT_RAZ_2>
+<SIFRA_POVLASTICE>1</SIFRA_POVLASTICE>
+<LEGITIMACIJA>0</LEGITIMACIJA>
+</dtpovlastice>
+<dtpovlastice diffgr:id="dtpovlastice2" msdata:rowOrder="1">
+<ID_POVLASTICE>3</ID_POVLASTICE>
+<NAZIV>SRB PLUS K-13</NAZIV>
+<RAZRED>3</RAZRED>
+<PROCENAT_RAZ_1>30</PROCENAT_RAZ_1>
+<PROCENAT_RAZ_2>30</PROCENAT_RAZ_2>
+<SIFRA_POVLASTICE>37</SIFRA_POVLASTICE>
+<LEGITIMACIJA>1</LEGITIMACIJA>
+</dtpovlastice>
+<dtpovlastice diffgr:id="dtpovlastice3" msdata:rowOrder="2">
+<ID_POVLASTICE>5</ID_POVLASTICE>
+<NAZIV>DETE</NAZIV>
+<RAZRED>3</RAZRED>
+<PROCENAT_RAZ_1>50</PROCENAT_RAZ_1>
+<PROCENAT_RAZ_2>50</PROCENAT_RAZ_2>
+<SIFRA_POVLASTICE>50</SIFRA_POVLASTICE>
+<LEGITIMACIJA>0</LEGITIMACIJA>
+</dtpovlastice>
+<dtpovlastice diffgr:id="dtpovlastice4" msdata:rowOrder="3">
+<ID_POVLASTICE>6</ID_POVLASTICE>
+<NAZIV>PAS</NAZIV>
+<RAZRED>2</RAZRED>
+<PROCENAT_RAZ_1>0</PROCENAT_RAZ_1>
+<PROCENAT_RAZ_2>50</PROCENAT_RAZ_2>
+<SIFRA_POVLASTICE>54</SIFRA_POVLASTICE>
+<LEGITIMACIJA>0</LEGITIMACIJA>
+</dtpovlastice>
+<dtpovlastice diffgr:id="dtpovlastice5" msdata:rowOrder="4">
+<ID_POVLASTICE>29</ID_POVLASTICE>
+<NAZIV>PENZIONER</NAZIV>
+<RAZRED>3</RAZRED>
+<PROCENAT_RAZ_1>30</PROCENAT_RAZ_1>
+<PROCENAT_RAZ_2>30</PROCENAT_RAZ_2>
+<SIFRA_POVLASTICE>31</SIFRA_POVLASTICE>
+<LEGITIMACIJA>1</LEGITIMACIJA>
+</dtpovlastice>
+</NewDataSet>
+</diffgr:diffgram>
+</DataTable>
+
+
+
+https://webapi1.srbvoz.rs/eKarta/api/povlastice?smer=2
+This XML file does not appear to have any style information associated with it. The document tree is shown below.
+<DataTable xmlns="http://schemas.datacontract.org/2004/07/System.Data">
+<xs:schema xmlns="" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" id="NewDataSet">
+<xs:element name="NewDataSet" msdata:IsDataSet="true" msdata:MainDataTable="dtpovlastice" msdata:UseCurrentLocale="true">
+<xs:complexType>
+<xs:choice minOccurs="0" maxOccurs="unbounded">
+<xs:element name="dtpovlastice">
+<xs:complexType>
+<xs:sequence>
+<xs:element name="ID_POVLASTICE" type="xs:int" minOccurs="0"/>
+<xs:element name="NAZIV" type="xs:string" minOccurs="0"/>
+<xs:element name="RAZRED" type="xs:int" minOccurs="0"/>
+<xs:element name="PROCENAT_RAZ_1" type="xs:int" minOccurs="0"/>
+<xs:element name="PROCENAT_RAZ_2" type="xs:int" minOccurs="0"/>
+<xs:element name="SIFRA_POVLASTICE" type="xs:int" minOccurs="0"/>
+<xs:element name="LEGITIMACIJA" type="xs:int" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+</xs:element>
+</xs:choice>
+</xs:complexType>
+</xs:element>
+</xs:schema>
+<diffgr:diffgram xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:diffgr="urn:schemas-microsoft-com:xml-diffgram-v1">
+<NewDataSet xmlns="">
+<dtpovlastice diffgr:id="dtpovlastice1" msdata:rowOrder="0">
+<ID_POVLASTICE>2</ID_POVLASTICE>
+<NAZIV>POVRATNA</NAZIV>
+<RAZRED>3</RAZRED>
+<PROCENAT_RAZ_1>20</PROCENAT_RAZ_1>
+<PROCENAT_RAZ_2>20</PROCENAT_RAZ_2>
+<SIFRA_POVLASTICE>20</SIFRA_POVLASTICE>
+<LEGITIMACIJA>0</LEGITIMACIJA>
+</dtpovlastice>
+<dtpovlastice diffgr:id="dtpovlastice2" msdata:rowOrder="1">
+<ID_POVLASTICE>3</ID_POVLASTICE>
+<NAZIV>SRB PLUS K-13</NAZIV>
+<RAZRED>3</RAZRED>
+<PROCENAT_RAZ_1>30</PROCENAT_RAZ_1>
+<PROCENAT_RAZ_2>30</PROCENAT_RAZ_2>
+<SIFRA_POVLASTICE>37</SIFRA_POVLASTICE>
+<LEGITIMACIJA>1</LEGITIMACIJA>
+</dtpovlastice>
+<dtpovlastice diffgr:id="dtpovlastice3" msdata:rowOrder="2">
+<ID_POVLASTICE>5</ID_POVLASTICE>
+<NAZIV>DETE</NAZIV>
+<RAZRED>3</RAZRED>
+<PROCENAT_RAZ_1>50</PROCENAT_RAZ_1>
+<PROCENAT_RAZ_2>50</PROCENAT_RAZ_2>
+<SIFRA_POVLASTICE>50</SIFRA_POVLASTICE>
+<LEGITIMACIJA>0</LEGITIMACIJA>
+</dtpovlastice>
+<dtpovlastice diffgr:id="dtpovlastice4" msdata:rowOrder="3">
+<ID_POVLASTICE>6</ID_POVLASTICE>
+<NAZIV>PAS</NAZIV>
+<RAZRED>2</RAZRED>
+<PROCENAT_RAZ_1>0</PROCENAT_RAZ_1>
+<PROCENAT_RAZ_2>50</PROCENAT_RAZ_2>
+<SIFRA_POVLASTICE>54</SIFRA_POVLASTICE>
+<LEGITIMACIJA>0</LEGITIMACIJA>
+</dtpovlastice>
+<dtpovlastice diffgr:id="dtpovlastice5" msdata:rowOrder="4">
+<ID_POVLASTICE>29</ID_POVLASTICE>
+<NAZIV>PENZIONER</NAZIV>
+<RAZRED>3</RAZRED>
+<PROCENAT_RAZ_1>30</PROCENAT_RAZ_1>
+<PROCENAT_RAZ_2>30</PROCENAT_RAZ_2>
+<SIFRA_POVLASTICE>31</SIFRA_POVLASTICE>
+<LEGITIMACIJA>1</LEGITIMACIJA>
+</dtpovlastice>
+</NewDataSet>
+</diffgr:diffgram>
+</DataTable>
+
+
