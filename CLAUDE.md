@@ -18,6 +18,7 @@ tools/load_postgres.py   isti parser -> PostgreSQL (za kasnije)
 db/schema.sql seed.sql queries.sql   relaciona šema, šifarnici, SQL za GET endpointe
 docs/FORMAT.md           opis statičnog formata u data/ (OBAVEZNO pročitaj)
 docs/erd.html            interaktivni ER dijagram baze (otvori u browseru)
+docs/predlog-baze.html   PREDLOG izmene baze po tabovima (nije usvojen); SQL: db/predlog_izmena.sql
 index.html app.js style.css   aplikacija: čist HTML/JS, otvara se duplim klikom, čita data/app-data.js
 samples/                 pravi primeri ulaza: 3 naloga, stanice, povlastice (XML)
 tests/                   pytest
@@ -103,5 +104,7 @@ python -m pytest -q
 
 ## Otvorena pitanja za vlasnika
 
+- Da li se usvaja predlog izmene baze (`docs/predlog-baze.html`)? Ako da: spojiti u `db/schema.sql`,
+  prilagoditi `tools/load_postgres.py` i `docs/erd.html`.
 - `generated_at` u `data/meta.json` menja se pri svakom build-u (šum u diff-u) — zadržati ili izbaciti?
 - Da li `samples/` i `data/raw/` ostaju u repou (repo mora biti privatan) ili idu u `.gitignore`?

@@ -77,7 +77,7 @@ Sve to ionako stoji u `raw/`.
 
 ## Prelazak na bazu kasnije
 
-Struktura 1:1 odgovara relacionoj šemi (`accounts`, `profiles`, `orders`,
+Uz izmene iz `predlog-baze.html` (još nisu usvojene), struktura odgovara relacionoj šemi (`accounts`, `profiles`, `orders`,
 `order_legs`, `order_passengers`, `order_prices`, `stations`, `discounts`, `trains`,
 `routes`/`train_route_stops`, `relations`, `pass_*`). `profiles.json` + `accounts/*`
 se učitavaju direktno u tabele; `raw/` ide u `order_raw`.
