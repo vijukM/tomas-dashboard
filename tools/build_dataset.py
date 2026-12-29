@@ -15,6 +15,7 @@ Raspored:
     profiles.json          ravan indeks SVIH profila -> brza lista putnika
     accounts/index.json    lista naloga sa sazetkom
     accounts/<id>.json     jedan nalog: profili + porudzbine (referisu sifarnike po id-u)
+    app-data.js            sve za index.html u jednom fajlu (bez raw)
     raw/<id>.json          original odgovora -> nista se ne gubi, moze reparsiranje
 
 Profil = (nalog, legitimacija) ako ima legitimaciju, inace (nalog, TACNO ime).
@@ -238,6 +239,13 @@ def build(out_dir, stations_path, discounts_path, response_paths):
         w(f"accounts/{a['account_id']}.json",
           {"account_id": a["account_id"], "total_orders": a["total_orders"],
            "loaded_orders": a["loaded_orders"], "profiles": a["profiles"], "orders": a["orders"]})
+    # isti podaci kao <script>, da index.html radi i duplim klikom (file:// ne dozvoljava fetch)
+    app = {"stations": srt(stations), "discounts": srt(discounts), "trains": srt(trains),
+           "routes": srt(routes), "relations": srt(relations), "pass_products": srt(pass_products),
+           "pass_tiers": srt(pass_tiers), "pass_categories": srt(pass_cats), "profiles": flat,
+           "accounts": acc_index, "orders": [o for a in accounts.values() for o in a["orders"]]}
+    with open(os.path.join(out_dir, "app-data.js"), "w", encoding="utf-8") as f:
+        f.write("window.DATA=" + json.dumps(app, ensure_ascii=False, separators=(",", ":")) + ";\n")
     for acct, raws in raw_by_acct.items():
         w(f"raw/{acct}.json", {"totalOrders": accounts[acct]["total_orders"], "orders": raws})
     return acc_index

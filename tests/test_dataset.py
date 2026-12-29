@@ -41,3 +41,14 @@ def test_every_reference_resolves(tmp_path):
                 assert l["train_id"] in tr and l["route_id"] in ro
             for p in o["passengers"]:
                 assert p["discount_code"] in di
+
+
+def test_app_data_matches_json(tmp_path):
+    build(tmp_path, S / "stations.json", S / "povlastice.xml", ORDERS)
+    text = (tmp_path / "app-data.js").read_text(encoding="utf-8")
+    app = json.loads(text.removeprefix("window.DATA=").rstrip(";\n"))
+    load = lambda n: json.loads((tmp_path / n).read_text(encoding="utf-8"))
+    assert app["profiles"] == load("profiles.json")
+    assert app["accounts"] == load("accounts/index.json")
+    assert app["routes"] == load("routes.json")
+    assert len(app["orders"]) == load("meta.json")["counts"]["orders"]

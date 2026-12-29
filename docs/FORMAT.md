@@ -24,6 +24,7 @@ data/
   accounts/
     index.json         # lista naloga sa sažetkom (za prvi ekran)
     <iD_USER>.json     # jedan nalog: profili + porudžbine (referišu šifarnike)
+  app-data.js          # sve gore navedeno (bez meta i raw) kao window.DATA, za index.html
   raw/
     <iD_USER>.json     # ORIGINAL odgovora -> ništa se ne gubi, može reparsiranje
 ```

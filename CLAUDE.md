@@ -18,6 +18,7 @@ tools/load_postgres.py   isti parser -> PostgreSQL (za kasnije)
 db/schema.sql seed.sql queries.sql   relaciona šema, šifarnici, SQL za GET endpointe
 docs/FORMAT.md           opis statičnog formata u data/ (OBAVEZNO pročitaj)
 docs/erd.html            interaktivni ER dijagram baze (otvori u browseru)
+index.html app.js style.css   aplikacija: čist HTML/JS, otvara se duplim klikom, čita data/app-data.js
 samples/                 pravi primeri ulaza: 3 naloga, stanice, povlastice (XML)
 tests/                   pytest
 data/                    GENERISANO — ne menjaj ručno, pokreni build
@@ -94,13 +95,13 @@ python -m pytest -q
    - Sažetak relacija profila (svaka relacija jednom, broj karata, period, iznos).
    - Filteri: period, stanica od/do, tip karte, povlastica.
    - Izgled: čist, čitljiv, radi na telefonu, svetla i tamna tema.
-   - Tehnologija: **odluka vlasnika** (predlog: Vite + React ili Angular, bez backend-a).
+   - Tehnologija: **odlučeno** — čist HTML/CSS/JS, bez instalacije, build-a i servera.
+   - Prva verzija je urađena (`index.html`).
 3. **Generator lažnih podataka** (npr. 200 naloga) za testiranje paginacije i performansi,
    bez stvarnih imena.
 4. Kasnije: učitavanje u PostgreSQL (`tools/load_postgres.py`, `db/`), pa API umesto JSON fajlova.
 
 ## Otvorena pitanja za vlasnika
 
-- Koja frontend tehnologija?
 - `generated_at` u `data/meta.json` menja se pri svakom build-u (šum u diff-u) — zadržati ili izbaciti?
 - Da li `samples/` i `data/raw/` ostaju u repou (repo mora biti privatan) ili idu u `.gitignore`?
