@@ -3,14 +3,14 @@
   --bg: #f3f5f8; --card: #fff; --soft: #eef1f5; --text: #1b1f24; --muted: #56606c;
   --line: #d9dde3; --accent: #0b57b0; --on-accent: #fff;
   --single: #fff; --single-bg: #1765c1; --pass: #fff; --pass-bg: #b3470b;
-  --bad: #a8201a; --bad-bg: #fde8e6; --warn: #7a5200; --warn-bg: #fdf0d2;
+  --bad: #a8201a; --bad-bg: #fde8e6; --warn: #7a5200; --warn-bg: #fdf0d2; --ok: #17602f; --ok-bg: #dff3e4;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #14171b; --card: #1e2227; --soft: #282d34; --text: #e8eaed; --muted: #a8b0ba;
     --line: #373d45; --accent: #8ab8f5; --on-accent: #10233d;
     --single: #08213f; --single-bg: #7db4f7; --pass: #3b1600; --pass-bg: #ffa763;
-    --bad: #ffb0a9; --bad-bg: #4d2220; --warn: #f7d486; --warn-bg: #46360f;
+    --bad: #ffb0a9; --bad-bg: #4d2220; --warn: #f7d486; --warn-bg: #46360f; --ok: #a6e3b6; --ok-bg: #1b3d26;
   }
 }
 * { box-sizing: border-box; }
@@ -22,10 +22,11 @@ a { color: var(--accent); }
 header { background: var(--card); border-bottom: 1px solid var(--line); }
 header > div { max-width: 1140px; margin: 0 auto; padding: 0 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; }
 header strong { padding: 12px 0; }
-nav { display: flex; gap: 20px; }
+nav { display: flex; flex-wrap: wrap; gap: 0 20px; }
 nav a { padding: 12px 0 9px; color: var(--muted); text-decoration: none; border-bottom: 3px solid transparent; }
 nav a.active { color: var(--accent); border-color: var(--accent); font-weight: 600; }
 main { max-width: 1140px; margin: 0 auto; padding: 16px 16px 48px; }
+h2 { font-size: 1.15rem; margin: 24px 0 8px; }
 h1 { font-size: 1.6rem; margin: 12px 0 4px; overflow-wrap: anywhere; }
 .muted { color: var(--muted); font-size: .9rem; }
 
@@ -72,6 +73,7 @@ h1 { font-size: 1.6rem; margin: 12px 0 4px; overflow-wrap: anywhere; }
 .single { color: var(--single); background: var(--single-bg); }
 .pass { color: var(--pass); background: var(--pass-bg); }
 .bad { color: var(--bad); background: var(--bad-bg); }
+.ok { color: var(--ok); background: var(--ok-bg); }
 .warn { color: var(--warn); background: var(--warn-bg); }
 /* pojedinacna = plava, pretplatna = narandzasta, svuda isto */
 .grid > tbody > .row-single > td:first-child { box-shadow: inset 5px 0 var(--single-bg); }
@@ -90,6 +92,13 @@ h1 { font-size: 1.6rem; margin: 12px 0 4px; overflow-wrap: anywhere; }
 .detail dd { margin: 0; overflow-wrap: anywhere; }
 .stops { width: 100%; border-collapse: collapse; }
 .stops th, .stops td { text-align: left; padding: 3px 8px 3px 0; border-bottom: 1px solid var(--line); }
+
+/* dodavanje karata */
+#source { display: block; width: 100%; min-height: 190px; margin-top: 4px; padding: 10px; font: .85rem/1.45 ui-monospace, Consolas, monospace; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 8px; resize: vertical; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 12px 0; }
+.btn.main { color: var(--on-accent); background: var(--accent); border-color: var(--accent); font-weight: 600; }
+.message { padding: 10px 14px; border-radius: 8px; margin: 12px 0; font-size: .95rem; overflow-wrap: anywhere; }
+.message ul { margin: 4px 0 0; padding-left: 20px; }
 
 /* mapa stanica */
 .map { position: relative; background: var(--soft); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }

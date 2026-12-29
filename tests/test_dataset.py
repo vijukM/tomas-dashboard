@@ -1,12 +1,13 @@
-import json, pathlib, sys
+import json, pathlib, shutil, subprocess, sys
 import xml.etree.ElementTree as ET
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
+import pytest
 from srbvoz_parser import parse_response
 from build_dataset import build
 
 S = ROOT / "samples"
-ORDERS = sorted(S.glob("orders_*.json"))
+ORDERS = [S / f"orders_{n}.json" for n in (378790, 378795, 378798)]     # dodati nalozi ne smeju da obore testove
 
 
 def test_all_orders_parse_and_totals_match():
@@ -70,3 +71,27 @@ def test_app_data_matches_json(tmp_path):
     assert app["accounts"] == load("accounts/index.json")
     assert app["routes"] == load("routes.json")
     assert len(app["orders"]) == load("meta.json")["counts"]["orders"]
+
+
+def test_same_order_twice_is_counted_once(tmp_path):
+    build(tmp_path, S / "stations.json", S / "povlastice.xml", ORDERS + ORDERS)
+    assert json.loads((tmp_path / "meta.json").read_text(encoding="utf-8"))["counts"]["orders"] == 66
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="treba node")
+def test_browser_parser_matches_python(tmp_path):
+    build(tmp_path, S / "stations.json", S / "povlastice.xml", ORDERS)
+    app = json.loads((tmp_path / "app-data.js").read_text(encoding="utf-8").removeprefix("window.DATA=").rstrip(";\n"))
+    out = json.loads(subprocess.run(["node", ROOT / "tests" / "parser_check.js", tmp_path / "app-data.js", *ORDERS],
+                                    capture_output=True, check=True, encoding="utf-8").stdout)
+    assert out["errors"] == []
+    assert sum(r["added"] for r in out["first"]) == len(app["orders"])
+    assert sum(r["added"] for r in out["again"]) == 0
+    for k in ("orders", "profiles", "accounts"):
+        assert out["D"][k] == app[k], k
+    key = lambda x: str(x.get("id", x.get("code")))
+    for k in ("trains", "relations", "pass_products", "pass_tiers", "pass_categories", "discounts"):
+        assert sorted(out["D"][k], key=key) == sorted(app[k], key=key), k
+    no_hash = lambda rs: sorted(({**r, "hash": None} for r in rs), key=key)     # hes trase browser ne racuna
+    assert no_hash(out["D"]["routes"]) == no_hash(app["routes"])
+    assert {s["id"] for s in out["D"]["stations"]} == {s["id"] for s in app["stations"]}

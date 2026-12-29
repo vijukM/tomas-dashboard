@@ -44,8 +44,9 @@ function prepare() {
     for (const code of new Set(o.passengers.map(p => p.discount_code))) if (code != null) discounts.get(code).tickets++;
   }
   // najpre oni sa najvise karata
-  for (const a of D.accounts)
-    a.people = D.profiles.filter(p => p.account_id === a.account_id).sort((x, y) => y.orders - x.orders || compare(x.name, y.name));
+  for (const a of D.accounts) a.people = [];
+  for (const p of D.profiles) accounts.get(p.account_id).people.push(p);
+  for (const a of D.accounts) a.people.sort((x, y) => y.orders - x.orders || compare(x.name, y.name));
 }
 // dve stanice se zovu isto ("Raca"), pa se tada dodaje sifra
 function station(id) {
@@ -348,13 +349,14 @@ function showProfile(id) {
 function route() {
   const [, view = "", arg = ""] = location.hash.split("/");
   document.querySelectorAll("nav a").forEach(a => {
-    const on = a.hash === (["nalozi", "stanice", "povlastice"].includes(view) ? "#/" + view : "#/");
+    const on = a.hash === (["nalozi", "stanice", "povlastice", "dodaj"].includes(view) ? "#/" + view : "#/");
     a.classList.toggle("active", on);
     if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   });
   if (view === "nalozi") showAccounts();
   else if (view === "nalog") showProfiles(arg);
   else if (view === "stanice") showStations();
+  else if (view === "dodaj") showImport();
   else if (view === "povlastice") showDiscounts();
   else if (view === "profil") showProfile(decodeURIComponent(arg));
   else showProfiles();

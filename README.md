@@ -7,6 +7,12 @@ Statični JSON podaci u `data/`, generisani iz API odgovora u `samples/`.
 
 Otvori `index.html` duplim klikom. Ne treba server ni instalacija.
 
+## Dodavanje naloga ili karte
+
+U aplikaciji otvori **Dodaj karte**, nalepi odgovor API-ja (ceo nalog ili jednu kartu) i klikni „Parsiraj“.
+Dodato se vidi do osvežavanja stranice. Da ostane trajno: „Preuzmi JSON fajl“, stavi ga u `samples/` i
+pokreni build ispod. Karta koja se javi u više fajlova računa se jednom, važi iz poslednjeg fajla.
+
 ## Ponovno generisanje podataka i testovi (samo kad se promene `samples/`)
 
 ```
