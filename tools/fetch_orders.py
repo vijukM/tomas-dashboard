@@ -47,13 +47,14 @@ USERS = [int(x) for x in _env("SRBVOZ_USERS", "").replace(" ", "").split(",") if
 OUT_DIR     = _env("SRBVOZ_OUT", "samples")        # gde se snimaju fajlovi
 SAVE_MODE   = _env("SRBVOZ_SAVE", "per_user")      # "per_user" (orders_<id>.json) | "single"
 SINGLE_FILE = "orders_all.json"                    # samo za SAVE_MODE="single"
-# ---- PRIJAVA: nalepi token OVDE, izmedju navodnika (bez fajlova) --------------
-# Token ide u zaglavlje "auth_token" (ne "Bearer"). Cookie samo ako ga API trazi.
-# PAZI: ovo je deo koda koji git prati. Ako ga komitujes, token ode u istoriju
-# repoa — pa obrisi vrednost pre commit-a (vrati na "") ili je ne komituj.
-AUTH_HEADER = "auth_token"
-TOKEN  = ""      # npr. TOKEN  = "7C3z0OG7XTXXz_Ua..."
-COOKIE = ""      # npr. COOKIE = "sessionid=...; _ga=..."   (ostavi prazno ako ne treba)
+# ---- PRIJAVA: nalepi vrednosti OVDE, izmedju navodnika (bez fajlova) ----------
+# API se prijavljuje preko kolacica (Cookie) koji ima dva polja: auth_token i
+# refresh_token. Nalepi njihove vrednosti ispod.
+# PAZI: ovo je deo koda koji git prati. Ako ga komitujes, vrednosti odu u istoriju
+# repoa — pa ih vrati na "" pre commit-a ili ne komituj ovaj fajl.
+AUTH_TOKEN    = ""   # vrednost polja auth_token,    npr. "7C3z0OG7XTXXz_Ua..."
+REFRESH_TOKEN = ""   # vrednost polja refresh_token, npr. "eyJhbGciOi..."
+COOKIE        = ""   # (opciono) ceo "Cookie" red iz browsera umesto gornja dva polja
 # ------------------------------------------------------------------------------
 
 PAUSE       = float(_env("SRBVOZ_PAUSE", "0.3"))   # pauza (sekunde) izmedju zahteva
@@ -77,12 +78,18 @@ HEADERS = {
     # NAPOMENA: namerno NE saljemo "Accept-Encoding: gzip", da ne moramo rucno da
     # raspakujemo odgovor. Ako ga dodas, moras sam da dekompresujes telo.
 }
-if TOKEN:
-    HEADERS[AUTH_HEADER] = TOKEN       # npr. auth_token: <token>
+# Cookie se sklapa od polja auth_token i refresh_token (ili se uzme ceo COOKIE red)
+if not COOKIE:
+    _parts = []
+    if AUTH_TOKEN:
+        _parts.append("auth_token=" + AUTH_TOKEN)
+    if REFRESH_TOKEN:
+        _parts.append("refresh_token=" + REFRESH_TOKEN)
+    COOKIE = "; ".join(_parts)
 if COOKIE:
     HEADERS["Cookie"] = COOKIE
-if not TOKEN and not COOKIE:
-    print("UPOZORENJE: ni TOKEN ni COOKIE nisu postavljeni u kodu. "
+else:
+    print("UPOZORENJE: nije postavljen AUTH_TOKEN/REFRESH_TOKEN (ni COOKIE) u kodu. "
           "Ako API trazi prijavu, dobices TOKEN(10).", file=sys.stderr)
 
 # nas status: (sifra, kod, boja)   boja: g=zeleno, y=zuto, r=crveno
