@@ -35,7 +35,11 @@ def _env(name, default):
 
 
 # ============================== PODESAVANJA ==============================
-BASE_URL   = _env("SRBVOZ_API", "https://probniapi/karte/")
+# SAMO adresa do GetPagedOrders, BEZ "?" i parametara — ID_USER/pageNumber/pageSize
+# dodaje skripta. (Ako ipak nalepis ceo link sa parametrima, skripta ih sama ocisti.)
+BASE_URL   = _env("SRBVOZ_API", "https://webapi1.srbvoz.rs/eKarta/api/user/GetPagedOrders")
+_u = urllib.parse.urlsplit(BASE_URL)
+BASE_URL = urllib.parse.urlunsplit((_u.scheme, _u.netloc, _u.path, "", "")) or BASE_URL
 FIRST_USER = int(_env("SRBVOZ_FIRST", "378795"))   # prvi ID_USER u opsegu
 LAST_USER  = int(_env("SRBVOZ_LAST",  "378795"))   # poslednji ID_USER u opsegu
 PAGE_SIZE  = int(_env("SRBVOZ_PAGESIZE", "50"))    # koliko karata po nalogu (pageSize)
