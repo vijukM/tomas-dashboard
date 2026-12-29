@@ -5,7 +5,3 @@ __pycache__/
 # Ako repo postane javan, odkomentariši (licni podaci):
 # samples/
 # data/raw/
-
-# token za tools/fetch_orders.py — NIKAD u repo
-auth_token.txt
-cookie.txt

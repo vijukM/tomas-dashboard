@@ -15,7 +15,7 @@ Bez spoljnih zavisnosti (samo standardna biblioteka). Pokretanje:
 
 Podesavanja su dole u sekciji PODESAVANJA. Mogu i preko env promenljivih, zgodno
 za probu bez diranja koda (SRBVOZ_API, SRBVOZ_FIRST, SRBVOZ_LAST, SRBVOZ_PAGESIZE,
-SRBVOZ_USERS, SRBVOZ_OUT, SRBVOZ_SAVE, SRBVOZ_TOKEN, SRBVOZ_PAUSE).
+SRBVOZ_USERS, SRBVOZ_OUT, SRBVOZ_SAVE, SRBVOZ_PAUSE). Token/cookie se upisuju u kod.
 
 Izlazni kod procesa: 0 ako nije bilo crvenih gresaka, inace 1.
 """
@@ -47,23 +47,14 @@ USERS = [int(x) for x in _env("SRBVOZ_USERS", "").replace(" ", "").split(",") if
 OUT_DIR     = _env("SRBVOZ_OUT", "samples")        # gde se snimaju fajlovi
 SAVE_MODE   = _env("SRBVOZ_SAVE", "per_user")      # "per_user" (orders_<id>.json) | "single"
 SINGLE_FILE = "orders_all.json"                    # samo za SAVE_MODE="single"
-# Token ide u zaglavlje AUTH_HEADER (API ga trazi kao "auth_token", bez "Bearer").
-# Najbolje: upisi token u fajl auth_token.txt (vec je u .gitignore, ne ide u repo).
-# Mozes i da ga nalepis direktno u TOKEN ispod, ali onda pazi da ga ne komitujes.
+# ---- PRIJAVA: nalepi token OVDE, izmedju navodnika (bez fajlova) --------------
+# Token ide u zaglavlje "auth_token" (ne "Bearer"). Cookie samo ako ga API trazi.
+# PAZI: ovo je deo koda koji git prati. Ako ga komitujes, token ode u istoriju
+# repoa — pa obrisi vrednost pre commit-a (vrati na "") ili je ne komituj.
 AUTH_HEADER = "auth_token"
-TOKEN_FILE  = "auth_token.txt"
-TOKEN       = _env("SRBVOZ_TOKEN", "")             # ili nalepi token ovde: TOKEN = "ey..."
-if not TOKEN and os.path.exists(TOKEN_FILE):
-    with open(TOKEN_FILE, encoding="utf-8") as _f:
-        TOKEN = _f.read().strip()
-
-# Ako se API prijavljuje preko KOLACICA umesto (ili uz) auth_token zaglavlja,
-# nalepi ceo cookie red u cookie.txt (takodje u .gitignore). Ostavi prazno ako ne treba.
-COOKIE_FILE = "cookie.txt"
-COOKIE      = _env("SRBVOZ_COOKIE", "")
-if not COOKIE and os.path.exists(COOKIE_FILE):
-    with open(COOKIE_FILE, encoding="utf-8") as _f:
-        COOKIE = _f.read().strip()
+TOKEN  = ""      # npr. TOKEN  = "7C3z0OG7XTXXz_Ua..."
+COOKIE = ""      # npr. COOKIE = "sessionid=...; _ga=..."   (ostavi prazno ako ne treba)
+# ------------------------------------------------------------------------------
 
 PAUSE       = float(_env("SRBVOZ_PAUSE", "0.3"))   # pauza (sekunde) izmedju zahteva
 PAGE_NUMBER = 1                                     # uvek prva strana
@@ -91,8 +82,8 @@ if TOKEN:
 if COOKIE:
     HEADERS["Cookie"] = COOKIE
 if not TOKEN and not COOKIE:
-    print("UPOZORENJE: ni token ni cookie nisu postavljeni (auth_token.txt / cookie.txt / "
-          "TOKEN / COOKIE / env). Ako API trazi prijavu, dobices TOKEN(10).", file=sys.stderr)
+    print("UPOZORENJE: ni TOKEN ni COOKIE nisu postavljeni u kodu. "
+          "Ako API trazi prijavu, dobices TOKEN(10).", file=sys.stderr)
 
 # nas status: (sifra, kod, boja)   boja: g=zeleno, y=zuto, r=crveno
 S_ALL   = ("OK_SVE",            0, "g")   # uzete sve karte naloga
