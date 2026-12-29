@@ -56,6 +56,15 @@ TOKEN       = _env("SRBVOZ_TOKEN", "")             # ili nalepi token ovde: TOKE
 if not TOKEN and os.path.exists(TOKEN_FILE):
     with open(TOKEN_FILE, encoding="utf-8") as _f:
         TOKEN = _f.read().strip()
+
+# Ako se API prijavljuje preko KOLACICA umesto (ili uz) auth_token zaglavlja,
+# nalepi ceo cookie red u cookie.txt (takodje u .gitignore). Ostavi prazno ako ne treba.
+COOKIE_FILE = "cookie.txt"
+COOKIE      = _env("SRBVOZ_COOKIE", "")
+if not COOKIE and os.path.exists(COOKIE_FILE):
+    with open(COOKIE_FILE, encoding="utf-8") as _f:
+        COOKIE = _f.read().strip()
+
 PAUSE       = float(_env("SRBVOZ_PAUSE", "0.3"))   # pauza (sekunde) izmedju zahteva
 PAGE_NUMBER = 1                                     # uvek prva strana
 TIMEOUT     = 30                                    # timeout jednog zahteva (s)
@@ -79,9 +88,11 @@ HEADERS = {
 }
 if TOKEN:
     HEADERS[AUTH_HEADER] = TOKEN       # npr. auth_token: <token>
-else:
-    print("UPOZORENJE: token nije postavljen (auth_token.txt / TOKEN / SRBVOZ_TOKEN). "
-          "Ako API trazi prijavu, dobices TOKEN(10).", file=sys.stderr)
+if COOKIE:
+    HEADERS["Cookie"] = COOKIE
+if not TOKEN and not COOKIE:
+    print("UPOZORENJE: ni token ni cookie nisu postavljeni (auth_token.txt / cookie.txt / "
+          "TOKEN / COOKIE / env). Ako API trazi prijavu, dobices TOKEN(10).", file=sys.stderr)
 
 # nas status: (sifra, kod, boja)   boja: g=zeleno, y=zuto, r=crveno
 S_ALL   = ("OK_SVE",            0, "g")   # uzete sve karte naloga

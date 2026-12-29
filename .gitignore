@@ -8,3 +8,4 @@ __pycache__/
 
 # token za tools/fetch_orders.py — NIKAD u repo
 auth_token.txt
+cookie.txt
