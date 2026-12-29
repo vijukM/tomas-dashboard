@@ -96,6 +96,7 @@
   "13204": {"lat": 44.10954, "lon": 20.96481, "precision": "station", "geonames_id": 786332, "geonames_name": "Resnik Kragujevački"},
   "13205": {"lat": 44.08929, "lon": 20.9795, "precision": "place", "geonames_id": 787978, "geonames_name": "Milatovac"},
   "13207": {"lat": 44.05006, "lon": 20.95065, "precision": "place", "geonames_id": 789749, "geonames_name": "Jovanovac"},
+  "13209": {"lat": 44.00474, "lon": 20.90731, "precision": "manual", "geonames_id": null, "geonames_name": null},
   "13210": {"lat": 43.99528, "lon": 20.87778, "precision": "station", "geonames_id": 862849, "geonames_name": "Železnička Stanica Grošnica"},
   "13211": {"lat": 43.96772, "lon": 20.83816, "precision": "place", "geonames_id": 862839, "geonames_name": "Dragobraća"},
   "13213": {"lat": 43.93503, "lon": 20.75212, "precision": "station", "geonames_id": 862829, "geonames_name": "Železnička Stanica Knić"},

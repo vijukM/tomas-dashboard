@@ -36,15 +36,22 @@ const message = (cls, html) => `<div class="message ${cls}">${html}</div>`;
 const realWarnings = o => o.warnings.filter(w => !w.startsWith("relation_differs"));
 const TEMPORARY = `<p class="muted">Dodato se vidi samo dok ne osvežiš stranicu, jer aplikacija još nema bazu.</p>`;
 
-// Sta bi parsiran fajl promenio. known = brojevi karata koje vec imamo (kod vise fajlova raste iz fajla u fajl)
+// Sta bi parsiran fajl promenio. known = karte koje vec imamo, po broju (kod vise fajlova raste iz fajla u fajl)
 function inspect(parsed, known, accounts) {
   const fresh = [...new Map(parsed.orders.map(x => [x.order.order_id, x])).values()].filter(x => !known.has(x.order.order_id));
+  // postojeca karta koja je u medjuvremenu promenjena (npr. neplacena -> placena)
+  const changed = [...new Map(parsed.orders.map(x => [x.order.order_id, x])).values()].filter(x => known.has(x.order.order_id) && !sameOrder(known.get(x.order.order_id), x.order));
   const a = accounts.get(parsed.account);
   const have = a?.loaded ?? 0, total = Math.max(a?.total ?? 0, parsed.total, have + fresh.length);
-  return { exists: !!a, fresh, have, total, missing: total - have - fresh.length, change: { ...parsed, orders: fresh } };
+  return { exists: !!a, fresh, changed, count: fresh.length + changed.length, have, total, missing: total - have - fresh.length, change: { ...parsed, orders: [...fresh, ...changed] } };
 }
+// isti sadrzaj bez obzira na redosled polja; route_id dodeljuje tek Parser.merge
+const canonical = v => Array.isArray(v) ? v.map(canonical) : v && typeof v === "object"
+  ? Object.keys(v).filter(k => k !== "route_id").sort().map(k => [k, canonical(v[k])]) : v;
+const sameOrder = (a, b) => JSON.stringify(canonical(a)) === JSON.stringify(canonical(b));
+const changedText = i => i.changed.length ? ` Izmenjenih postojećih karata: ${i.changed.length}.` : "";
 const currentAccounts = () => new Map(D.accounts.map(a => [a.account_id, { loaded: a.loaded_orders, total: a.total_orders }]));
-const currentOrders = () => new Set(D.orders.map(o => o.order_id));
+const currentOrders = () => new Map(D.orders.map(o => [o.order_id, o]));
 
 const errorsHtml = list => !list.length ? "" : message("bad", `Karte koje nisu mogle da se pročitaju: ${list.length}<ul>${list.map(e =>
   `<li>${esc(e.order_id || `karta br. ${e.index + 1}`)}: ${esc(e.error)}</li>`).join("")}</ul>`);
@@ -70,7 +77,7 @@ function showNotice(box, account) {
   const n = notice;
   notice = null;
   if (!n || n.account !== account) return;
-  box.innerHTML = n.html + (n.pending ? `<div class="actions"><button type="button" class="btn main" data-do="add">Dodaj razliku (${n.pending.info.fresh.length})</button>
+  box.innerHTML = n.html + (n.pending ? `<div class="actions"><button type="button" class="btn main" data-do="add">Dodaj razliku (${n.pending.info.count})</button>
     <button type="button" class="btn" data-do="save">Preuzmi JSON fajl</button><button type="button" class="btn" data-do="cancel">Odustani</button></div>` : "");
   box.addEventListener("click", e => {
     const action = e.target.dataset.do;
@@ -81,9 +88,9 @@ function showNotice(box, account) {
 }
 
 function addAccount(info) {
-  const { added } = Parser.merge(D, [info.change]);
+  const { added, updated } = Parser.merge(D, [info.change]);
   prepare();
-  openAccount(info.change.account, message("ok", `${info.exists ? `Nalog je imao ${info.have} karata, a dodato je još ${added}.` : `Nalog je dodat. Karata: ${added}.`}${missingHtml(info)}`) + TEMPORARY);
+  openAccount(info.change.account, message("ok", `${info.exists ? `Nalog je imao ${info.have} karata, a dodato je još ${added}.${updated ? ` Ažurirano postojećih: ${updated}.` : ""}` : `Nalog je dodat. Karata: ${added}.`}${missingHtml(info)}`) + TEMPORARY);
 }
 
 // ---------- stranica
@@ -121,8 +128,8 @@ function setupOne() {
     if (!p.orders.length) { box.innerHTML = errorsHtml(p.errors) || message("bad", "U odgovoru nema nijedne karte."); return; }
     const i = inspect(p, currentOrders(), currentAccounts());
     if (i.exists) {
-      if (!i.fresh.length) openAccount(p.account, message("bad", `Greška: nalog ${p.account} već postoji sa ${i.have} karata, a u ovom odgovoru nema novih.${missingHtml(i)}`) + errorsHtml(p.errors));
-      else openAccount(p.account, message("warn", `Nalog ${p.account} već postoji i ima ${i.have} karata. Dodaće se samo razlika: ${i.fresh.length}.${missingHtml(i)}`) + errorsHtml(p.errors), { parsed: p, info: i });
+      if (!i.count) openAccount(p.account, message("bad", `Greška: nalog ${p.account} već postoji sa ${i.have} karata, a u ovom odgovoru nema ni novih ni izmenjenih.${missingHtml(i)}`) + errorsHtml(p.errors));
+      else openAccount(p.account, message("warn", `Nalog ${p.account} već postoji i ima ${i.have} karata. Dodaće se samo razlika: ${i.fresh.length}.${changedText(i)}${missingHtml(i)}`) + errorsHtml(p.errors), { parsed: p, info: i });
       return;
     }
     parsed = p;
@@ -175,7 +182,7 @@ function setupMany() {
         if (!p.orders.length) throw new Error(p.errors.length ? "Nijedna karta nije ispravna" : "Nema nijedne karte");
         row.info = inspect(p, known, accounts);
         // sledeci fajl istog naloga (sledeca strana) racuna i ove karte
-        row.info.fresh.forEach(x => known.add(x.order.order_id));
+        row.info.change.orders.forEach(x => known.set(x.order.order_id, x.order));
         accounts.set(p.account, { loaded: row.info.have + row.info.fresh.length, total: row.info.total });
       } catch (ex) { row.error = ex.message; }
     }
@@ -183,12 +190,12 @@ function setupMany() {
     draw();
   }
 
-  const state = r => r.error ? "Greška" : !r.info.exists ? "Nov nalog" : r.info.fresh.length ? "Dopuna" : "Već postoji";
+  const state = r => r.error ? "Greška" : !r.info.exists ? "Nov nalog" : r.info.count ? "Dopuna" : "Već postoji";
   const STATE_CLASS = { "Greška": "bad", "Nov nalog": "ok", "Dopuna": "warn", "Već postoji": "bad" };
   function noteHtml(r) {
     if (r.error) return esc(r.error);
     const parts = [];
-    if (r.info.exists) parts.push(r.info.fresh.length ? `Već ima ${r.info.have}, dodaje se razlika ${r.info.fresh.length}.` : `Već ima ${r.info.have}, nema novih karata.`);
+    if (r.info.exists) parts.push(r.info.count ? `Već ima ${r.info.have}, dodaje se razlika ${r.info.fresh.length}.${changedText(r.info)}` : `Već ima ${r.info.have}, nema novih karata.`);
     if (r.info.missing > 0) parts.push(`Još fali: ${r.info.missing} od ${r.info.total}.`);
     if (r.errors.length) parts.push(`Nije pročitano: ${r.errors.length} (${esc(r.errors.map(e => `${e.order_id || "karta br. " + (e.index + 1)}: ${e.error}`).join("; "))}).`);
     return parts.join(" ");
@@ -202,9 +209,9 @@ function setupMany() {
   ];
 
   function draw() {
-    const useful = rows.filter(r => r.info?.fresh.length), count = sum(useful, r => r.info.fresh.length);
+    const useful = rows.filter(r => r.info?.count), count = sum(useful, r => r.info.count), changed = sum(useful, r => r.info.changed.length);
     const accounts = new Set(useful.map(r => r.account)).size;
-    box.innerHTML = `<h2>Pregled</h2><p>Fajlova: <strong>${rows.length}</strong> · Naloga za dodavanje: <strong>${accounts}</strong> · Novih karata: <strong>${count}</strong></p>
+    box.innerHTML = `<h2>Pregled</h2><p>Fajlova: <strong>${rows.length}</strong> · Naloga za dodavanje: <strong>${accounts}</strong> · Novih karata: <strong>${count - changed}</strong>${changed ? ` · Izmenjenih: <strong>${changed}</strong>` : ""}</p>
       <div id="bulk-list"></div><div class="actions">${count ? `<button type="button" class="btn main" id="add-all">Dodaj sve (${count})</button>` : ""}</div>`;
     makeTable(box.querySelector("#bulk-list"), COLS, { sort: "file", empty: "Nije izabran nijedan fajl." })(rows);
   }
@@ -218,12 +225,12 @@ function setupMany() {
   });
   box.addEventListener("click", e => {
     if (e.target.id !== "add-all") return;
-    const useful = rows.filter(r => r.info?.fresh.length), skipped = rows.length - useful.length;
-    const { added } = Parser.merge(D, useful.map(r => r.info.change));
+    const useful = rows.filter(r => r.info?.count), skipped = rows.length - useful.length;
+    const { added, updated } = Parser.merge(D, useful.map(r => r.info.change));
     prepare();
     const ids = [...new Set(useful.map(r => r.account))];
     rows = [];
-    box.innerHTML = message("ok", `Dodato karata: ${added}, naloga: ${ids.length}.${skipped ? ` Preskočeno fajlova: ${skipped}.` : ""}
+    box.innerHTML = message("ok", `Dodato karata: ${added}, naloga: ${ids.length}.${updated ? ` Ažurirano postojećih: ${updated}.` : ""}${skipped ? ` Preskočeno fajlova: ${skipped}.` : ""}
       <a href="#/nalozi">Otvori naloge</a>`) + TEMPORARY;
   });
 }

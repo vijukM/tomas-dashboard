@@ -54,7 +54,7 @@ def test_station_coords(tmp_path):
     build(tmp_path, S / "stations.json", S / "povlastice.xml", ORDERS)
     stations = json.loads((tmp_path / "stations.json").read_text(encoding="utf-8"))
     located = [s for s in stations if s["lat"] is not None]
-    assert len(located) >= 425
+    assert len(located) >= 426
     for s in located:
         assert s["coord_precision"] in ("station", "place", "estimate", "manual")
         if not s["international"]:

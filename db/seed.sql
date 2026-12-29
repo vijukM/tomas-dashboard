@@ -100,7 +100,7 @@ INSERT INTO stations (id, name, is_international, sort_order, in_catalog, latitu
   (13204, 'Resnik Kragujev.', false, 50, true, 44.10954, 20.96481, 'station'),
   (13205, 'Milatovac', false, 50, true, 44.08929, 20.9795, 'place'),
   (13207, 'Jovanovac', false, 50, true, 44.05006, 20.95065, 'place'),
-  (13209, 'Zavod', false, 50, true, NULL, NULL, NULL),
+  (13209, 'Zavod', false, 50, true, 44.00474, 20.90731, 'manual'),
   (13210, 'Grosnica', false, 50, true, 43.99528, 20.87778, 'station'),
   (13211, 'Dragobraca', false, 50, true, 43.96772, 20.83816, 'place'),
   (13213, 'Knic', false, 50, true, 43.93503, 20.75212, 'station'),
