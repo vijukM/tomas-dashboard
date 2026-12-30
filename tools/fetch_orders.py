@@ -42,7 +42,7 @@ _u = urllib.parse.urlsplit(BASE_URL)
 BASE_URL = urllib.parse.urlunsplit((_u.scheme, _u.netloc, _u.path, "", "")) or BASE_URL
 FIRST_USER = int(_env("SRBVOZ_FIRST", "378795"))   # prvi ID_USER u opsegu
 LAST_USER  = int(_env("SRBVOZ_LAST",  "378795"))   # poslednji ID_USER u opsegu
-PAGE_SIZE  = int(_env("SRBVOZ_PAGESIZE", "50"))    # koliko karata po nalogu (pageSize)
+PAGE_SIZE  = int(_env("SRBVOZ_PAGESIZE", "100"))    # koliko karata po nalogu (pageSize)
 
 # Ako lista NIJE prazna, povlace se SAMO ovi nalozi (opseg FIRST..LAST se ignorise).
 # Ovde nalepi blok koji skripta ispise na kraju, za povlacenje nepotpunih.
@@ -66,9 +66,9 @@ COOKIE        = ""   # (opciono) ceo "Cookie" red iz browsera umesto gornja dva 
 # nista ne moras. Ovo je za slucaj kad ipak dobijes 401: tada skripta pozove
 # refresh adresu sa refresh_token-om, dobije nov auth_token i ponovi taj nalog.
 # Popuni iz F12 -> Network (zahtev koji obnavlja token). Prazno = bez auto-obnove.
-REFRESH_URL        = _env("SRBVOZ_REFRESH_URL", "")          # npr. ".../api/user/RefreshToken"
+REFRESH_URL        = _env("SRBVOZ_REFRESH_URL", "https://webapi1.srbvoz.rs/eKarta/api/auth/refresh")
 REFRESH_METHOD     = _env("SRBVOZ_REFRESH_METHOD", "POST")   # "POST" ili "GET"
-REFRESH_SEND       = _env("SRBVOZ_REFRESH_SEND", "json")     # json | form | query | cookie
+REFRESH_SEND       = _env("SRBVOZ_REFRESH_SEND", "cookie")   # json | form | query | cookie (srbvoz: cookie)
 REFRESH_FIELD      = _env("SRBVOZ_REFRESH_FIELD", "refresh_token")   # ime polja koje se salje
 REFRESH_TOKEN_PATH = _env("SRBVOZ_REFRESH_TOKEN_PATH", "auth_token") # gde je nov token u odgovoru
 # Kad token ne valja i NE MOZE da se obnovi: True = zaustavi (ne trosi ceo niz na
@@ -89,9 +89,9 @@ HEADERS = {
     "Accept": "application/json, text/plain, */*",
     "Accept-Language": "sr-RS,sr;q=0.9,en;q=0.8",
     "Connection": "keep-alive",
+    "Origin": "https://webapi1.srbvoz.rs",
+    "Referer": "https://webapi1.srbvoz.rs/eKarta/app/",
     # Dodatna zaglavlja koja mozes ukljuciti po potrebi (odkomentarisi):
-    # "Referer": "https://.../",
-    # "Origin": "https://...",
     # "X-Requested-With": "XMLHttpRequest",
     # "Cookie": "...",                 # ako je prijava preko kolacica
     # NAPOMENA: namerno NE saljemo "Accept-Encoding: gzip", da ne moramo rucno da
@@ -174,7 +174,11 @@ def try_refresh():
             data = urllib.parse.urlencode({REFRESH_FIELD: rt}).encode()
         elif REFRESH_SEND == "query":
             url += ("&" if "?" in url else "?") + urllib.parse.urlencode({REFRESH_FIELD: rt})
-        # "cookie": refresh_token vec ide kroz Cookie zaglavlje
+        elif REFRESH_SEND == "cookie":
+            # refresh_token ide kao kolacic, telo je prazan JSON {} (kao u browseru)
+            headers["Cookie"] = REFRESH_FIELD + "=" + rt
+            headers["Content-Type"] = "application/json;charset=UTF-8"
+            data = b"{}"
         req = urllib.request.Request(url, data=data, headers=headers, method=REFRESH_METHOD)
         with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
             raw = r.read().decode("utf-8", "replace")
