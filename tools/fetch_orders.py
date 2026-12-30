@@ -71,6 +71,9 @@ REFRESH_METHOD     = _env("SRBVOZ_REFRESH_METHOD", "POST")   # "POST" ili "GET"
 REFRESH_SEND       = _env("SRBVOZ_REFRESH_SEND", "json")     # json | form | query | cookie
 REFRESH_FIELD      = _env("SRBVOZ_REFRESH_FIELD", "refresh_token")   # ime polja koje se salje
 REFRESH_TOKEN_PATH = _env("SRBVOZ_REFRESH_TOKEN_PATH", "auth_token") # gde je nov token u odgovoru
+# Kad token ne valja i NE MOZE da se obnovi: True = zaustavi (ne trosi ceo niz na
+# 401), ispise blok za nastavak; False = preskoci taj nalog i nastavi dalje.
+STOP_ON_TOKEN      = _env("SRBVOZ_STOP_ON_TOKEN", "1") not in ("0", "false", "False")
 # ------------------------------------------------------------------------------
 
 PAUSE       = float(_env("SRBVOZ_PAUSE", "0.3"))   # pauza (sekunde) izmedju zahteva
@@ -151,10 +154,12 @@ def dig(obj, path):
 
 
 def try_refresh():
-    """Obnovi auth_token preko refresh_token. Vraca True ako se token promenio."""
+    """Obnovi auth_token preko refresh_token. Vraca (uspeh, razlog)."""
     rt = COOKIE_JAR.get("refresh_token") or REFRESH_TOKEN
-    if not REFRESH_URL or not rt:
-        return False
+    if not REFRESH_URL:
+        return False, "REFRESH_URL nije postavljen (popuni ga iz F12 → Network)"
+    if not rt:
+        return False, "nema refresh_token"
     old = COOKIE_JAR.get("auth_token")
     try:
         headers = {k: v for k, v in HEADERS.items()}
@@ -174,15 +179,19 @@ def try_refresh():
         with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
             raw = r.read().decode("utf-8", "replace")
             update_from_set_cookie(r)
-        try:
-            new = dig(json.loads(raw), REFRESH_TOKEN_PATH)
-        except Exception:
-            new = None
-        if new:
-            COOKIE_JAR["auth_token"] = new
-        return bool(COOKIE_JAR.get("auth_token")) and COOKIE_JAR.get("auth_token") != old
+    except urllib.error.HTTPError as e:
+        return False, f"refresh adresa vratila HTTP {e.code}"
+    except Exception as e:
+        return False, f"greška pri obnovi: {e}"
+    try:
+        new = dig(json.loads(raw), REFRESH_TOKEN_PATH)
     except Exception:
-        return False
+        new = None
+    if new:
+        COOKIE_JAR["auth_token"] = new
+    if COOKIE_JAR.get("auth_token") and COOKIE_JAR.get("auth_token") != old:
+        return True, "ok"
+    return False, f"u odgovoru nema novog tokena na putanji '{REFRESH_TOKEN_PATH}'"
 
 # nas status: (sifra, kod, boja)   boja: g=zeleno, y=zuto, r=crveno
 S_ALL   = ("OK_SVE",            0, "g")   # uzete sve karte naloga
@@ -227,11 +236,14 @@ def fetch_one(user, page_size, allow_refresh=True):
             http = e.code
             if http in (401, 403):
                 # token istekao -> probaj obnovu pa ponovi taj nalog jednom
-                if allow_refresh and REFRESH_URL and try_refresh():
-                    res = fetch_one(user, page_size, allow_refresh=False)
-                    res["refreshed"] = True
-                    return res
-                return dict(status=S_AUTH, http=http, note="istekao ili nevažeći token / nema pristupa", url=url)
+                if allow_refresh:
+                    ok, why = try_refresh()
+                    if ok:
+                        res = fetch_one(user, page_size, allow_refresh=False)
+                        res["refreshed"] = True
+                        return res
+                    return dict(status=S_AUTH, http=http, note="token istekao; obnova nije uspela — " + why, url=url)
+                return dict(status=S_AUTH, http=http, note="i posle obnove 401 (nov token ne prolazi)", url=url)
             if http == 404:
                 return dict(status=S_PATH, http=http, note="loša putanja ili URL (404)", url=url)
             if http == 429:
@@ -295,11 +307,12 @@ def main():
 
     tally = {}            # sifra statusa -> broj
     incomplete = []       # (user, got, total)
+    remaining = []        # nalozi koje nismo stigli (npr. zaustavljeno zbog tokena)
     single_store = {}
     saved_tickets = saved_files = done = 0
 
     try:
-        for user in targets:
+        for idx, user in enumerate(targets):
             res = fetch_one(user, PAGE_SIZE)
             sif, kod, boja = res["status"]
             tally[sif] = tally.get(sif, 0) + 1
@@ -328,8 +341,13 @@ def main():
             else:
                 print(paint(boja, f"[{user}] ✗ GRESKA {sif} — {res['note']}")
                       + f" · HTTP {res['http']} · status {sif}({kod})")
+                if res["status"] is S_AUTH and STOP_ON_TOKEN:
+                    remaining = list(targets[idx:])     # ovaj nalog + sve posle njega
+                    print(paint("r", "Zaustavljam: token ne valja i nije mogao da se obnovi. "
+                                      "Ostatak NIJE povučen — stavi svež token (ili REFRESH_URL) pa pokreni blok ispod."))
+                    break
 
-            if PAUSE and done < len(targets):
+            if PAUSE and idx + 1 < len(targets):
                 time.sleep(PAUSE)
     except KeyboardInterrupt:
         print("\n" + paint("y", f"Prekinuto rucno. Obradjeno {done}/{len(targets)}. Rezime za dosadasnje:"))
@@ -355,11 +373,22 @@ def main():
     print(f"  karata sacuvano: {saved_tickets} · fajlova: {saved_files}")
 
     if incomplete:
-        need = max(t for _, _, t in incomplete)
         print("\n" + paint("y", f"NEPOTPUNI NALOZI ({len(incomplete)}) — nije uzeto sve:"))
         for user, got, total in incomplete:
             print(paint("y", f"  {user}: uzeto {got} / {total}  → treba pageSize ≥ {total}"))
-        ids = ", ".join(str(u) for u, _, _ in incomplete)
+    if remaining:
+        print("\n" + paint("r", f"NEPOVUČENO zbog isteklog tokena: {len(remaining)} naloga "
+                                 f"(počev od {remaining[0]})."))
+
+    # jedinstvena lista za nastavak: nepotpuni + oni koje nismo stigli
+    retry, _seen = [], set()
+    for u in [x[0] for x in incomplete] + remaining:
+        if u not in _seen:
+            _seen.add(u)
+            retry.append(u)
+    if retry:
+        need = max([PAGE_SIZE] + [t for _, _, t in incomplete])
+        ids = ", ".join(str(u) for u in retry)
         snippet = (
             "# ===== kopiraj u PODESAVANJA pa pokreni ponovo (povlaci ostatak) =====\n"
             f"USERS = [{ids}]\n"
